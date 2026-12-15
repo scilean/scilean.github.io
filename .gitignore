@@ -1,0 +1,7 @@
+/_preview
+/_site
+/_src
+__pycache__/
+/.tools
+/_examples
+/scripts/hero-render/.lake

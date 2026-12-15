@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Benchmarks</title>
+<!-- scripts/assemble.sh puts this page into the frame of the site (scripts/frame_page.py). A new section is a
+     directory here or in its own repository, an entry in BENCHMARKS of scripts/site_shell.py and one below. -->
+</head>
+<body>
+<main>
+  <div class="page-head">
+    <h1>Benchmarks</h1>
+    <p>How fast the compiled code of the SciLean libraries is, measured against established libraries.</p>
+  </div>
+
+  <div class="columns">
+    <div>
+      <h3><a href="blas/">BLAS</a></h3>
+      <p>BLAS operations in plain Lean and with NumLean, on the CPU and the GPU, timed against C, OpenBLAS and
+        cuBLAS. The viewer shows the Lean and C source of each kernel.</p>
+      <a class="more" href="https://github.com/scilean/NumLeanPerf">NumLeanPerf on GitHub</a>
+    </div>
+    <div>
+      <h3><a href="ad/">Automatic differentiation</a></h3>
+      <p>Gradients by NumLeanAD and SciLean on the problems of GradBench, timed against hand-written
+        derivatives.</p>
+      <a class="more" href="https://github.com/gradbench/gradbench">GradBench on GitHub</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
