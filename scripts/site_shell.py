@@ -13,11 +13,8 @@ THEME = """<script>try{document.documentElement.dataset.theme=localStorage.getIt
 HEADER = """<header class="top">
   <div class="wrap">
     <a class="mark" href="{root}" aria-label="SciLean home">
-      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <path d="M3 22.5h22M4.5 3v20.5" stroke="currentColor" stroke-opacity=".35" stroke-width="1.4"/>
-        <path d="M5.5 19C9 19 10 7 14 7s5.5 12 9 12" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="9.6" cy="13" r="1.9" fill="var(--warm)"/><circle cx="14" cy="7" r="1.9" fill="var(--warm)"/><circle cx="18.4" cy="13" r="1.9" fill="var(--warm)"/>
-      </svg>
+      <img class="theme-light" src="{root}assets/brand/mark-light.svg" alt="">
+      <img class="theme-dark" src="{root}assets/brand/mark-dark.svg" alt="">
       SciLean
     </a>
     <nav>
