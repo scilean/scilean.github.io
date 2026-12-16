@@ -16,6 +16,11 @@ and publishes them on every push to `main` and every night.
 | `benchmarks/blas/` (not committed) | [NumLeanPerf](https://github.com/scilean/NumLeanPerf), `benchmarks/site` and `benchmarks/results` |
 | `nativefalse/` (not committed) | [NumLeanNativeFalse](https://github.com/scilean/NumLeanNativeFalse), `scripts/site.py`; `scripts/frame_page.py`, see below |
 
+The reference and the manual keep the layout of doc-gen4 and Verso, with the header, the fonts and the colours of the
+site: `scripts/frame_docs.py` puts the header, with their search box in it, and the stylesheets into their pages.
+`assets/theme.css` has the colours, the fonts and the header of every page of the site; `assets/docs.css`,
+`assets/reference.css` and `assets/manual.css` fit the two generators to it. Check these after a bump of doc-gen4 or Verso.
+
 `scripts/frame_page.py` puts the pages of the benchmarks and of the soundness results into the header, footer and
 style of the site, and gives each page of the benchmarks the bar of its sections. A new section of the benchmarks is
 an entry in `BENCHMARKS` of `scripts/site_shell.py`, one on `benchmarks/index.html` and a line in

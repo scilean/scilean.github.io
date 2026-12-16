@@ -1,0 +1,76 @@
+/* The reference: doc-gen4's style.css in the colours and the fonts of the site. Loaded after it, theme.css and
+   docs.css. The navigation on the left is a frame, navbar.html, which loads the same files. */
+:root{
+  --header-height:4rem;
+  --header-bg:var(--bg); --body-bg:var(--bg); --text-color:var(--fg); --link-color:var(--accent);
+  --def-color:var(--accent); --def-color-hsl-angle:221;
+  --theorem-color:var(--code-out); --theorem-color-hsl-angle:91;
+  --structure-and-inductive-color:var(--warm); --structure-and-inductive-color-hsl-angle:26;
+  --axiom-and-constant-color:#c0392b; --axiom-and-constant-color-hsl-angle:6;
+  --hamburger-bg-color:var(--surface); --hamburger-active-color:var(--band); --hamburger-border-color:var(--line);
+  --tags-border-color:var(--line);
+  /* JuliaMono, which doc-gen4 loads, has the symbols that Source Code Pro lacks. */
+  --code-font:"Source Code Pro","JuliaMono",ui-monospace,monospace;
+}
+[data-theme=dark]{--axiom-and-constant-color:#e5786d}
+.navframe{--header-height:0px}
+
+body{font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+main h1{font-size:2rem;margin:1.5rem 0 .8rem}
+main h2{font-size:1.6rem} main h3{font-size:1.3rem} main h4,main h5,main h6{font-size:1.1rem}
+main h2,main h3,main h4,main h5,main h6{margin:1.6rem 0 .5rem}
+main .module-name{margin:.5rem 0 1rem;font:600 1.5rem/1.3 var(--serif);overflow-wrap:anywhere}
+.hover-link{color:var(--muted)}
+
+/* search */
+#search_form{position:relative;display:flex;gap:.4rem;margin:0}
+#search_form input,main input:not([type]),main input[type=text]{font:1rem/1.4 var(--sans);color:var(--fg);background:var(--surface);
+  border:1px solid var(--line);border-radius:.4rem;padding:.35rem .7rem}
+#search_form input{width:16rem;min-width:0}
+#search_form input:focus,main input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+#search_form button{font:600 .95rem/1.4 var(--sans);color:var(--muted);background:none;border:1px solid var(--line);
+  border-radius:.4rem;padding:.35rem .8rem;cursor:pointer}
+#search_form button:hover{color:var(--fg)}
+#autocomplete_results,header #autocomplete_results{top:calc(100% + .4rem);left:auto;right:0;width:min(28rem,calc(100vw - 2rem));
+  background:var(--surface);border:1px solid var(--line);border-radius:.5rem;box-shadow:var(--shadow);
+  max-height:calc(100vh - var(--header-height) - 1rem);font-size:.95rem}
+#autocomplete_results .selected .result_link a{background:var(--band);border-color:var(--accent)}
+#search_results .result_link,#search_results .result_doc{border-bottom-color:var(--line)}
+
+/* the columns beside the text */
+.nav,.internal_nav{font-size:.95rem;line-height:1.45}
+.nav{left:max(1rem,var(--dist-to-edge))}
+.nav h3{font-size:1.05rem;margin-top:1.2rem}
+.nav summary::marker{color:var(--muted)}
+.nav a:link,.nav a:visited,.internal_nav a:link,.internal_nav a:visited{color:var(--muted)}
+.nav a:hover,.internal_nav a:hover{color:var(--fg)}
+
+/* code and declarations */
+.imports li,code,pre,.decl_header,.attributes,.structure_field_info,.constructor,.instances li,
+.instances-for-list li,.equation,.structure_ext_ctor{font-family:var(--code-font)}
+.imports li,code,.decl_header,.attributes,.structure_field_info,.constructor,.instances li,
+.instances-for-list li,.equation,.structure_ext_ctor{font-size:.88em}
+pre code{font-size:inherit}
+code,pre{background:var(--band)}
+pre{font-size:.88em;border:1px solid var(--line);border-radius:.5rem;padding:.8rem 1rem}
+.inductive_ctor_doc,.structure_field_doc{font:17px/1.6 var(--sans)}
+.decl{margin:1.6rem 0}
+.decl > div,.mod_doc{padding-left:1rem;padding-right:.5rem}
+.mod_doc{padding-left:0}
+.def,.instance,.theorem,.axiom,.opaque,.structure,.inductive,.class{border-top:1px solid var(--line);border-left-width:3px;padding-top:.5rem}
+.def,.instance{border-left-color:var(--def-color)}
+.decl_kind{color:var(--code-kw);font-weight:600}
+.decl_name{font-weight:600}
+.gh_link a:link,.gh_link a:visited{color:var(--muted);font-size:.9rem}
+.constructor:before{color:var(--muted)}
+.decl .sorry_msg > strong{color:var(--axiom-and-constant-color)}
+.tactic,.note{border-top:1px solid var(--line)}
+
+/* doc-gen4 shows the button of the navigation only on narrow windows */
+label[for="nav_toggle"].burger{margin:0;border-radius:.4rem;line-height:1.2;color:var(--fg)}
+@media (max-width:1000px){body:not(:has(> .navframe)) main{padding:0 1rem}}
+@media (max-width:700px){
+  header.top #search_form{flex:1}
+  header.top .wrap > .mark{margin:0;font-size:0;gap:0}
+}

@@ -1,0 +1,22 @@
+/* The reference (doc-gen4) and the manual (Verso) keep the layout of their generators: a fixed bar on top and fixed
+   columns beside the text. Here is what both get from the site, after theme.css and before reference.css or
+   manual.css: the header of the site as that bar, with their own search box in it, and the AI warning. */
+header.top{position:fixed;inset:0 0 auto;z-index:99;float:none;width:auto;max-width:none;height:4rem;margin:0;
+  display:flex;align-items:center;gap:1.5rem;padding:0 1.5rem;background:var(--bg);border-bottom:1px solid var(--line);
+  box-shadow:none;font:1rem/1.6 var(--sans)}
+/* The search box of the manual is added beside .wrap by its script, so .wrap must not be a box. */
+header.top .wrap{display:contents}
+header.top .wrap > *{order:3}
+header.top .wrap > .burger{order:0}
+header.top .wrap > .mark{order:1;margin:0 auto 0 0;color:var(--fg);font:600 1.35rem/1 var(--serif);text-decoration:none}
+header.top nav{position:static;float:none;display:flex;gap:1.5rem;width:auto;max-width:none;height:auto;margin:0;overflow:visible}
+header.top nav a{color:var(--muted);text-decoration:none}
+header.top nav a:hover,header.top nav a[aria-current]{color:var(--fg);text-decoration:none}
+header.top .icon-button{flex:none;color:var(--muted);text-decoration:none}
+header.top .icon-button:hover{color:var(--fg)}
+header.top .icon-button + .icon-button{margin-left:-1.1rem}
+@media (max-width:62rem){header.top nav{display:none}}
+@media (max-width:43.75rem){header.top{padding:0 1rem;gap:.8rem} header.top .icon-button + .icon-button{display:none}}
+
+main .ai-warning{border:0;border-left:3px solid var(--warm);border-radius:0 6px 6px 0;background:var(--band);color:var(--fg);
+  padding:.7rem 1.1rem;margin:0 0 1.5rem;font-size:.95rem}

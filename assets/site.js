@@ -23,6 +23,13 @@ window.addEventListener("message", (event) => {
   themeComments();
 });
 
+// The theme was switched in another tab, or in the page around the navigation frame of the reference.
+window.addEventListener("storage", (event) => {
+  if (event.key !== "theme") return;
+  document.documentElement.dataset.theme = event.newValue === "dark" ? "dark" : "light";
+  themeComments();
+});
+
 document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
   button.addEventListener("click", () => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");

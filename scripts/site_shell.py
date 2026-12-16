@@ -83,8 +83,15 @@ def benchmarks_nav(current, root):
     return f'<nav class="subnav" aria-label="Benchmarks">\n{links}\n</nav>\n'
 
 
-def header(root):
-    return HEADER.format(root=root)
+def header(root, current=None):
+    """The header; `current` is the directory of the part of the site to mark in it, like "manual/"."""
+    text = HEADER.format(root=root)
+    if current is None:
+        return text
+    link = f'<a href="{root}{current}">'
+    if link not in text:
+        raise ValueError(f"{current} is not in the header")
+    return text.replace(link, link[:-1] + ' aria-current="page">')
 
 
 def footer(root):

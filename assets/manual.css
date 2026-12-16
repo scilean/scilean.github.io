@@ -1,0 +1,77 @@
+/* The manual: Verso's book.css and verso-vars.css in the colours and the fonts of the site. Loaded after them,
+   theme.css and docs.css. theme.css sets the colours of the code. */
+:root{
+  --verso-header-height:4rem;
+  --verso-structure-font-family:var(--sans); --verso-text-font-family:var(--sans); --verso-code-font-family:var(--mono);
+  --verso-font-size:16px;
+  --verso-text-color:var(--fg); --verso-structure-color:var(--fg); --verso-background-color:var(--surface);
+  --verso-surface-color:var(--band); --verso-border-color:var(--line); --verso-muted-color:var(--muted);
+  --verso-link-color:var(--accent);
+  --verso-selected-color:color-mix(in srgb,var(--accent) 16%,var(--surface));
+  --verso-toc-background-color:var(--band); --verso-toc-border-color:var(--line); --verso-toc-resize-handle-color:var(--muted);
+  --verso-burger-toc-visible-color:var(--fg); --verso-burger-toc-hidden-color:var(--fg);
+  --verso-burger-toc-visible-shadow-color:transparent; --verso-burger-toc-hidden-shadow-color:transparent;
+  --verso-code-info-hover-bg-color:color-mix(in srgb,var(--code-out) 22%,transparent);
+  --verso-code-warning-hover-bg-color:color-mix(in srgb,var(--warm) 25%,transparent);
+  --verso-code-error-hover-bg-color:color-mix(in srgb,var(--verso-error-indicator-color) 22%,transparent);
+  --verso-warning-indicator-color:var(--warm);
+  --verso-error-indicator-color:#c0392b; --verso-message-error-color:#c0392b;
+  --verso-tooltip-info-border-color:var(--code-out); --verso-tooltip-warning-border-color:var(--warm);
+  --verso-tooltip-error-border-color:var(--verso-error-indicator-color);
+}
+[data-theme=dark]{--verso-error-indicator-color:#e5786d; --verso-message-error-color:#e5786d}
+
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main p,main dt,main dd,main li{line-height:1.6}
+main a{color:var(--accent);text-decoration:none}
+main a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:.18em}
+main h1,main h2,main h3,main h4,main h5,main h6{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+main h1{font-size:2.5rem} main h2{font-size:1.75rem;margin-top:2.6rem} main h3{font-size:1.35rem;margin-top:2rem}
+main .titlepage h1{text-align:left}
+main section{padding:0}
+main .ai-warning{box-sizing:border-box;max-width:var(--verso-content-max-width)}
+
+/* code */
+main code,main pre{font-size:.88em}
+main pre code,main code code{font-size:inherit}
+main .hl.lean.block{display:block;margin:1.2rem 0;padding:1rem 1.2rem;font:14px/1.6 var(--mono);background:var(--code-bg);
+  border:1px solid var(--line);border-radius:.5rem}
+main .hl.lean.inline{font-size:.88em}
+main .hl.lean.lean-output,main .lean-output{font:13px/1.6 var(--mono);margin:-.4rem 0 1.4rem;padding:.2rem 1rem;border-left-width:3px}
+main .lean-output :is(pre,code,.hl.lean){font-size:inherit;line-height:inherit}
+main code.math{font-family:inherit;font-size:1em}
+
+/* the table of contents */
+#toc{font-size:.97rem;line-height:1.45}
+#toc .toc-title{display:block;padding:1.2rem 1rem 0}
+#toc .toc-title h1{margin:0;font:600 1.25rem/1.2 var(--serif)}
+#toc .split-tocs{margin-top:1.1rem}
+#toc a{color:var(--muted)}
+#toc a:hover,#toc .toc-title,#toc .current a{color:var(--fg)}
+#toc .split-toc .current td:not(.num),#toc .split-toc .title .current{text-decoration:none;font-weight:600}
+#toc .split-toc label.toggle-split-toc::before{background-color:var(--muted)}
+#toc .split-toc table,#toc .split-toc > ol{border-left:1px solid var(--line)}
+#toc .split-toc td.num{color:var(--muted)}
+.prev-next-buttons{font-weight:600;font-size:.97rem}
+.prev-next-buttons > *,main .prev-next-buttons a{color:var(--muted)}
+main .prev-next-buttons a:hover{color:var(--fg);text-decoration:none}
+main .section-toc li{font-weight:600}
+.permalink-widget > a,main .permalink-widget > a:hover{color:transparent}
+
+/* search: the box is added to the header by Verso's script */
+#search-wrapper{position:relative;inset:auto;order:2;display:block;padding:0;background:none;font-size:1rem}
+#search-wrapper .combobox .cb_edit{font:1rem/1.4 var(--sans);color:var(--fg);background:var(--surface);border:1px solid var(--line);
+  border-radius:.4rem;padding:.35rem .7rem}
+#search-wrapper .combobox .group.focus .cb_edit,#search-wrapper .combobox .group .cb_edit:hover{background:var(--surface);outline:none;border-color:var(--accent)}
+#search-wrapper .cb_edit:empty:before{color:var(--muted);font-family:var(--sans)}
+#search-wrapper ul[role=listbox]{top:calc(100% + .4rem);right:0;border:1px solid var(--line);border-radius:.5rem;
+  background:var(--surface);box-shadow:var(--shadow)}
+#search-wrapper ul[role=listbox] li{font-family:var(--sans);padding:.3rem .7rem}
+#search-wrapper .more-results{color:var(--muted)}
+.search-page-input{border-color:var(--line);border-radius:.4rem}
+@media screen and (700px < width){:root{--search-bar-width:18rem}}
+
+@media screen and (max-width:700px){
+  #toggle-toc-click{left:.5rem}
+  header.top .wrap > .mark{margin-left:2.2rem}
+}

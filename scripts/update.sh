@@ -40,5 +40,6 @@ fi
 
 python3 scripts/blog_posts.py "$dest/blog"
 python3 scripts/blog_index.py "$dest/blog"
+python3 -B scripts/frame_docs.py "$dest"
 touch "$dest/.nojekyll"
 python3 scripts/check_links.py "$dest"

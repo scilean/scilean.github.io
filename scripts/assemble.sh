@@ -35,6 +35,8 @@ python3 -B scripts/frame_page.py "$dest/nativefalse/index.html" "Native soundnes
 # Every post, old ones too, in the present frame of the site, and the list of them.
 python3 -B scripts/blog_posts.py "$dest/blog"
 python3 -B scripts/blog_index.py "$dest/blog"
+# The reference and the manual, with the present header and colours of the site.
+python3 -B scripts/frame_docs.py "$dest"
 if [ "$dest" = _site ] && compgen -G "$dest/blog/*/.draft" > /dev/null; then
   echo "drafts in blog/, which must never be published" >&2
   exit 1

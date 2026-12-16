@@ -1,23 +1,8 @@
 /* The hand-written pages of the site (title page, blog index) and the blog posts, which
    scripts/blog_posts.py puts into the frame of the site, and the benchmarks and the soundness results
-   (scripts/frame_page.py), which add styles of their own. The reference and the manual have their own. Light by default; the switch in the header
-   sets data-theme on <html> and remembers it. */
-:root{
-  --bg:#fcfcfd; --band:#f4f6fa; --surface:#ffffff; --fg:#172033; --muted:#5a6377; --line:#e2e6ee; --grid:#dfe4ee;
-  --accent:#2251b8; --accent-hover:#183f96; --accent-fg:#ffffff; --warm:#d4691a;
-  --code-bg:#ffffff; --code-fg:#1d2433; --code-kw:#2c4fb0; --code-ty:#a2520f; --code-cm:#7a8191; --code-out:#4f7a26;
-  --shadow:0 1px 2px rgba(23,32,51,.06),0 12px 32px -12px rgba(23,32,51,.18);
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
-}
-[data-theme=dark]{
-  --bg:#0f1420; --band:#131a28; --surface:#161d2c; --fg:#e5e9f1; --muted:#9aa3b6; --line:#263049; --grid:#1c2538;
-  --accent:#86a8ff; --accent-hover:#a9c1ff; --accent-fg:#0f1420; --warm:#f2a05a;
-  --code-bg:#121827; --code-fg:#dde3ee; --code-kw:#8fb0ff; --code-ty:#f0b072; --code-cm:#7f899c; --code-out:#a6cf7e;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);
-  color-scheme:dark;
-}
+   (scripts/frame_page.py), which add styles of their own. The colours and the header are in theme.css, which the
+   reference and the manual use too, with reference.css and manual.css. */
+@import url("theme.css");
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -27,22 +12,6 @@ a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offse
 code{font-family:var(--mono);font-size:.88em}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.15}
 .wrap{max-width:74rem;margin:0 auto;padding:0 1.5rem}
-
-/* header */
-.top{border-bottom:1px solid var(--line);background:var(--bg)}
-.top .wrap{display:flex;align-items:center;gap:1.75rem;height:4rem}
-.mark{display:flex;align-items:center;gap:.55rem;margin-right:auto;color:var(--fg);font:600 1.35rem/1 var(--serif)}
-.mark:hover{color:var(--fg);text-decoration:none}
-.mark svg,.mark img{width:30px;height:30px}
-.top nav{display:flex;gap:1.5rem}
-.top nav a{color:var(--muted);font-size:.98rem}
-.top nav a:hover{color:var(--fg);text-decoration:none}
-.icon-button{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:.4rem;
-  border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;padding:0}
-.icon-button:hover{color:var(--fg);border-color:var(--line)}
-.icon-button svg{width:19px;height:19px}
-.theme-dark{display:none} [data-theme=dark] .theme-dark{display:block} [data-theme=dark] .theme-light{display:none}
-@media (max-width:52rem){.top nav{display:none}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:4.5rem 0 5rem}
@@ -56,7 +25,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-hei
 @media (max-width:62rem){.hero .wrap{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(3.2rem,7vw,5rem);margin:0 0 1.25rem;font-weight:600;letter-spacing:-.02em}
 /* the logo: the L is filled with frame 105 of a fluid simulation run inside the serif L */
-.hero h1.logo{width:min(100%,24rem);margin:0 0 2rem;line-height:0}
+/* centred over the text below it, which is at most 32rem wide */
+.hero h1.logo{width:min(100%,16.8rem);margin:0 0 2rem calc((min(100%,32rem) - min(100%,16.8rem))/2);line-height:0}
 .hero h1.logo img{width:100%;height:auto}
 .hero .lead{font-size:1.3rem;line-height:1.55;color:var(--muted);margin:0 0 2.2rem;max-width:32rem}
 .hero .lead strong{color:var(--fg);font-weight:600}
@@ -148,29 +118,9 @@ ol.posts .draft{display:block;font-size:.9rem;font-style:italic;color:var(--warm
 .post code.math.display{display:block;overflow-x:auto;overflow-y:hidden;margin:1rem 0 1.3rem}
 .post .giscus{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--line)}
 
-/* Code rendered by Verso (assets/hero, made by scripts/examples.sh): its hovers, proof states and
-   #eval output, in the colours of the site. The variables are set on the root because the
-   tooltips are attached to the body. */
-:root{
-  --verso-code-font-family:var(--mono); --verso-text-font-family:var(--sans);
-  --verso-code-color:var(--code-fg); --verso-code-keyword-color:var(--code-kw); --verso-code-keyword-weight:600;
-  --verso-code-const-color:var(--code-fg); --verso-code-var-color:var(--code-fg);
-  --verso-code-hover-bg-color:color-mix(in srgb,var(--accent) 12%,transparent);
-  --verso-tooltip-color:var(--fg); --verso-tooltip-bg-color:var(--surface); --verso-tooltip-border-color:var(--line);
-  --verso-tooltip-separator-color:var(--line);
-  --verso-tactic-state-color:var(--code-fg); --verso-tactic-state-bg-color:var(--band); --verso-tactic-state-border-color:var(--line);
-  --verso-tactic-toggle-color:var(--code-cm); --verso-tactic-toggle-checked-color:var(--accent);
-  --verso-message-info-color:var(--code-out); --verso-info-indicator-color:var(--code-out);
-}
+/* Code rendered by Verso on the title page (assets/hero, made by scripts/examples.sh) */
 pre.hl-hero .hl.lean.block{font:inherit;color:var(--code-fg)}
-.hl.lean .comment{color:var(--code-cm);font-style:italic}
-.hl.lean .sort{color:var(--code-ty)}
-.hl.lean .literal{color:var(--code-ty)}
 pre.hl-hero .verso-message.information{color:var(--code-out)}
-.hl.lean .tactic-state{font:12.5px/1.5 var(--mono);border-radius:6px;margin:.3rem 0;white-space:pre-wrap}
-.tippy-box[data-theme~='lean']{border-radius:8px;box-shadow:0 8px 24px rgba(15,20,32,.14)}
-.tippy-box .hl.lean{font:12.5px/1.5 var(--mono)}
-.tippy-box .hl.lean .docstring{font:14px/1.5 var(--sans)}
 
 /* benchmarks: the bar of the sections (scripts/frame_page.py) and the warning of a section */
 .subnav{display:flex;flex-wrap:wrap;gap:.4rem;padding:1.6rem 0 0;margin:0}
