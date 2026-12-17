@@ -1,0 +1,63 @@
+/* The AD benchmark viewer, after the BLAS viewer of NumLeanPerf (benchmarks/site/styles.css there). The colours and the
+   fonts are the variables of scilean.github.io (assets/site.css). */
+
+/* the tools in the chart */
+:root{--s-scilean:#2a78d6; --s-manual:#eb6834}
+[data-theme=dark]{--s-scilean:#3987e5; --s-manual:#d95926}
+
+main,main.wrap{padding-bottom:5rem}
+.page-head p{max-width:46rem}
+main section{padding:3.5rem 0 0}
+main h2{font-size:clamp(1.6rem,2.8vw,2rem);margin:0 0 .8rem}
+main .intro{color:var(--muted);font-size:1rem;margin:0 0 1.4rem}
+.muted{color:var(--muted);font-size:.95rem}
+
+/* the choice of the view */
+.controls{display:flex;flex-wrap:wrap;gap:1rem;padding:1.4rem 0 1rem;border-top:1px solid var(--line)}
+label{display:grid;gap:.25rem;color:var(--muted);font-size:.9rem;font-weight:600}
+select{border:1px solid var(--line);border-radius:.4rem;background:var(--surface);color:var(--fg);padding:.5rem .65rem;
+  font:400 .95rem/1.3 var(--sans);max-width:17rem}
+select:hover{border-color:var(--muted)}
+.badge{display:inline-block;padding:.15rem .65rem;border:1px solid var(--line);border-radius:.4rem;background:var(--band);
+  color:var(--muted);font-size:.88rem;margin:.2rem .4rem .2rem 0}
+.badge.warn{color:var(--warm);border-color:var(--warm);font-weight:600}
+#evalDesc{margin:.6rem 0 1.4rem}
+
+/* the chart and the source */
+.window{background:var(--code-bg);border:1px solid var(--line);border-radius:.6rem;box-shadow:var(--shadow);min-width:0}
+#chartCard{overflow:visible;background:var(--surface);padding:1.2rem 1.4rem}
+#chartWrap{position:relative}
+#chart{width:100%;height:auto;display:block}
+.axis text{fill:var(--muted);font-size:11px}
+.grid line{stroke:var(--line)}
+#tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;
+  padding:.5rem .7rem;font-size:.88rem;line-height:1.45;box-shadow:var(--shadow);z-index:5;max-width:20rem}
+#tip b{display:block;margin-bottom:.2rem}
+#tip .row{display:flex;gap:.8rem;align-items:baseline;justify-content:space-between;font-variant-numeric:tabular-nums}
+#tip .sw{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.3rem}
+#tip .muted{font-size:.82rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:.8rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.legend label{display:flex;align-items:center;gap:.4rem;font-weight:400;color:var(--fg);cursor:pointer}
+.legend label.off{color:var(--muted);cursor:default}
+.legend input{accent-color:var(--accent)}
+.legend .sw{width:1.4rem;height:.7rem}
+#notes{margin:.7rem 0 0;font-size:.88rem}
+#notes:empty{display:none}
+.window-head{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1.4rem;padding:1rem 1.4rem;border-bottom:1px solid var(--line);
+  background:var(--band);border-radius:.6rem .6rem 0 0}
+.window-head p{margin:0 0 .35rem;min-width:0;overflow-wrap:anywhere}
+pre{margin:0;padding:1.2rem 1.4rem;overflow:auto;max-height:33rem;font:13px/1.6 var(--mono);color:var(--code-fg);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+pre code{font:inherit}
+
+/* the numbers */
+.tableWrap{overflow-x:auto;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);padding-left:0}
+td.skip{color:var(--muted)}
+@media (max-width:40rem){.controls label,.controls select{width:100%;max-width:100%}}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0}
+.links a{font-weight:600}
+.note{margin-top:2rem}

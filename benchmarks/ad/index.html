@@ -3,26 +3,53 @@
 <head>
 <meta charset="utf-8">
 <title>AD benchmarks</title>
-<!-- scripts/assemble.sh puts this page into the frame of the site (scripts/frame_page.py). -->
+<!-- scripts/assemble.sh puts this page into the frame of the site (scripts/frame_page.py). The viewer (app.js,
+     styles.css) follows the BLAS viewer of NumLeanPerf; results.json is made by scripts/ad_results.py from the logs
+     of a GradBench run. -->
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
   <div class="page-head">
     <h1>AD benchmarks</h1>
     <p>Gradients by NumLeanAD and SciLean on the problems of
-      <a href="https://github.com/gradbench/gradbench">GradBench</a>, timed against hand-written derivatives.</p>
+      <a href="https://github.com/gradbench/gradbench">GradBench</a>, timed against hand-written derivatives in C++.</p>
   </div>
 
-  <div class="note">
-    <p><strong>Not yet official GradBench results.</strong> These numbers are from our own runs of the GradBench
-      problems on our machines. A pull request that adds SciLean to GradBench is pending; once it is merged,
-      this page will link to it and to GradBench's own results.</p>
+  <div class="controls" role="group" aria-label="View selection">
+    <label>Eval <select id="evalSel"></select></label>
+    <label>Function <select id="fnSel"></select></label>
+    <label>Metric <select id="metricSel"></select></label>
+    <label>Time <select id="statSel">
+      <option value="mean">Mean of the runs (GradBench)</option>
+      <option value="min">Fastest run</option>
+    </select></label>
+  </div>
+
+  <div id="badges"></div>
+  <p id="evalDesc" class="muted"></p>
+
+  <div class="window" id="chartCard">
+    <div id="chartWrap"><svg id="chart" role="img" aria-label="Benchmark chart"></svg><div id="tip" role="status" hidden></div></div>
+    <div id="legend" class="legend" role="group" aria-label="Tools"></div>
   </div>
 
   <section>
-    <h2>Results</h2>
-    <p class="muted">No results yet.</p>
+    <h2>Numbers</h2>
+    <div class="tableWrap"><table id="table"></table></div>
+  </section>
+
+  <section>
+    <h2>Source</h2>
+    <p class="links" id="links"></p>
+    <div class="note">
+      <p><strong>Not yet official GradBench results.</strong> These numbers are from our own runs of the GradBench
+        problems on our machines. A pull request that adds SciLean to GradBench is pending; once it is merged,
+        this page will link to it and to GradBench's own results.</p>
+    </div>
   </section>
 </main>
+
+<script src="app.js"></script>
 </body>
 </html>

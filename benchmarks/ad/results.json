@@ -1,0 +1,3751 @@
+{
+ "date": "2026-12-17",
+ "machine": "Intel Core i7-1280P",
+ "numleanad": "edb52710c3bbdfbeb43e5454efabb116f8edbe7d",
+ "tools": {
+  "scilean": "SciLean (NumLeanAD)",
+  "manual": "Hand-written C++"
+ },
+ "evals": {
+  "ba": {
+   "title": "Bundle adjustment",
+   "primal": "objective",
+   "derivative": "jacobian",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/ba",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Ba.lean",
+     "points": [
+      {
+       "function": "objective",
+       "input": "ba1_n49_m7776_p31843",
+       "runs": 1,
+       "mean": 1.479820499,
+       "min": 1.479820499,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba1_n49_m7776_p31843",
+       "runs": 29,
+       "mean": 0.03465407444827586,
+       "min": 0.033652704,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba2_n21_m11315_p36455",
+       "runs": 3095,
+       "mean": 0.00032317660323101776,
+       "min": 0.000302195,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba2_n21_m11315_p36455",
+       "runs": 25,
+       "mean": 0.04013596488,
+       "min": 0.038675572,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba3_n161_m48126_p182072",
+       "runs": 631,
+       "mean": 0.0015850554754358163,
+       "min": 0.001480712,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba3_n161_m48126_p182072",
+       "runs": 6,
+       "mean": 0.19489049783333334,
+       "min": 0.19305004,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba4_n372_m47423_p204472",
+       "runs": 561,
+       "mean": 0.0017834109714795008,
+       "min": 0.001674435,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba4_n372_m47423_p204472",
+       "runs": 5,
+       "mean": 0.2212804354,
+       "min": 0.21917421,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba5_n257_m65132_p225911",
+       "runs": 521,
+       "mean": 0.0019228819174664108,
+       "min": 0.001837349,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba5_n257_m65132_p225911",
+       "runs": 5,
+       "mean": 0.2456055746,
+       "min": 0.241422266,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba6_n539_m65220_p277273",
+       "runs": 424,
+       "mean": 0.0023598613797169814,
+       "min": 0.002249396,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba6_n539_m65220_p277273",
+       "runs": 4,
+       "mean": 0.29912209625,
+       "min": 0.294734326,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba7_n93_m61203_p287451",
+       "runs": 416,
+       "mean": 0.002407450980769231,
+       "min": 0.002343069,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba7_n93_m61203_p287451",
+       "runs": 4,
+       "mean": 0.31255941725,
+       "min": 0.305692544,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba8_n88_m64298_p383937",
+       "runs": 300,
+       "mean": 0.003340489073333333,
+       "min": 0.00315743,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba8_n88_m64298_p383937",
+       "runs": 3,
+       "mean": 0.415651444,
+       "min": 0.407321983,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba9_n810_m88814_p393775",
+       "runs": 292,
+       "mean": 0.0034337431815068494,
+       "min": 0.003234891,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba9_n810_m88814_p393775",
+       "runs": 3,
+       "mean": 0.4271238653333333,
+       "min": 0.419708805,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba10_n1197_m126327_p563734",
+       "runs": 195,
+       "mean": 0.005150450123076923,
+       "min": 0.004714528,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba10_n1197_m126327_p563734",
+       "runs": 2,
+       "mean": 0.6151138885,
+       "min": 0.613575769,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba11_n1723_m156502_p678718",
+       "runs": 174,
+       "mean": 0.005776185931034483,
+       "min": 0.005669223,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba11_n1723_m156502_p678718",
+       "runs": 2,
+       "mean": 0.733953301,
+       "min": 0.733509136,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba12_n253_m163691_p899155",
+       "runs": 132,
+       "mean": 0.007623150674242424,
+       "min": 0.007425801,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba12_n253_m163691_p899155",
+       "runs": 2,
+       "mean": 0.9806495945,
+       "min": 0.97887142,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba13_n245_m198739_p1091386",
+       "runs": 107,
+       "mean": 0.009360460224299066,
+       "min": 0.009010045,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba13_n245_m198739_p1091386",
+       "runs": 1,
+       "mean": 1.197710285,
+       "min": 1.197710285,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba14_n356_m226730_p1255268",
+       "runs": 81,
+       "mean": 0.012411060320987655,
+       "min": 0.010603873,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba14_n356_m226730_p1255268",
+       "runs": 1,
+       "mean": 1.358167582,
+       "min": 1.358167582,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/ba.cpp",
+     "points": [
+      {
+       "function": "objective",
+       "input": "ba1_n49_m7776_p31843",
+       "runs": 660,
+       "mean": 0.001517383740909091,
+       "min": 0.001502429,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba1_n49_m7776_p31843",
+       "runs": 102,
+       "mean": 0.009893832107843137,
+       "min": 0.009504809,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba2_n21_m11315_p36455",
+       "runs": 569,
+       "mean": 0.0017591909420035148,
+       "min": 0.00172095,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba2_n21_m11315_p36455",
+       "runs": 88,
+       "mean": 0.011475975170454546,
+       "min": 0.010931145,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba3_n161_m48126_p182072",
+       "runs": 114,
+       "mean": 0.00882511154385965,
+       "min": 0.008643218,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba3_n161_m48126_p182072",
+       "runs": 14,
+       "mean": 0.075085358,
+       "min": 0.07148865,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba4_n372_m47423_p204472",
+       "runs": 99,
+       "mean": 0.010117683191919193,
+       "min": 0.009726203,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba4_n372_m47423_p204472",
+       "runs": 12,
+       "mean": 0.08583664308333333,
+       "min": 0.081037404,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba5_n257_m65132_p225911",
+       "runs": 92,
+       "mean": 0.010988009836956521,
+       "min": 0.010710711,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba5_n257_m65132_p225911",
+       "runs": 11,
+       "mean": 0.09713189227272727,
+       "min": 0.08987262,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba6_n539_m65220_p277273",
+       "runs": 74,
+       "mean": 0.013552404405405406,
+       "min": 0.013203978,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba6_n539_m65220_p277273",
+       "runs": 8,
+       "mean": 0.129965307625,
+       "min": 0.125052251,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba7_n93_m61203_p287451",
+       "runs": 71,
+       "mean": 0.014132082985915494,
+       "min": 0.013723902,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba7_n93_m61203_p287451",
+       "runs": 8,
+       "mean": 0.132550396625,
+       "min": 0.130552604,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba8_n88_m64298_p383937",
+       "runs": 53,
+       "mean": 0.01912752286792453,
+       "min": 0.018290649,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba8_n88_m64298_p383937",
+       "runs": 6,
+       "mean": 0.17884447033333334,
+       "min": 0.175025603,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba9_n810_m88814_p393775",
+       "runs": 52,
+       "mean": 0.019273597615384615,
+       "min": 0.018736826,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba9_n810_m88814_p393775",
+       "runs": 6,
+       "mean": 0.1799963425,
+       "min": 0.176798399,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba10_n1197_m126327_p563734",
+       "runs": 36,
+       "mean": 0.027871190027777777,
+       "min": 0.026890391,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba10_n1197_m126327_p563734",
+       "runs": 4,
+       "mean": 0.25941656325,
+       "min": 0.257823751,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba11_n1723_m156502_p678718",
+       "runs": 31,
+       "mean": 0.03319281590322581,
+       "min": 0.032380292,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba11_n1723_m156502_p678718",
+       "runs": 4,
+       "mean": 0.311747624,
+       "min": 0.308508805,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba12_n253_m163691_p899155",
+       "runs": 23,
+       "mean": 0.04371627182608695,
+       "min": 0.042940466,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba12_n253_m163691_p899155",
+       "runs": 3,
+       "mean": 0.4115495053333333,
+       "min": 0.400531861,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba13_n245_m198739_p1091386",
+       "runs": 19,
+       "mean": 0.054299503368421057,
+       "min": 0.052337071,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba13_n245_m198739_p1091386",
+       "runs": 3,
+       "mean": 0.500401752,
+       "min": 0.489770645,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "ba14_n356_m226730_p1255268",
+       "runs": 17,
+       "mean": 0.062186112764705884,
+       "min": 0.06039228,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "ba14_n356_m226730_p1255268",
+       "runs": 2,
+       "mean": 0.5714528415,
+       "min": 0.563267561,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "det": {
+   "title": "Determinant",
+   "primal": "primal",
+   "derivative": "gradient",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/det",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Det.lean",
+     "points": [
+      {
+       "function": "primal",
+       "input": "5",
+       "runs": 86684,
+       "mean": 1.153619901019796e-05,
+       "min": 1.0514e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "5",
+       "runs": 15759,
+       "mean": 6.345605469890221e-05,
+       "min": 5.8865e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "6",
+       "runs": 14351,
+       "mean": 6.968233077834298e-05,
+       "min": 6.5721e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "6",
+       "runs": 2644,
+       "mean": 0.00037832390468986384,
+       "min": 0.000363926,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "7",
+       "runs": 2064,
+       "mean": 0.00048462796414728686,
+       "min": 0.000476144,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "7",
+       "runs": 374,
+       "mean": 0.002675510411764706,
+       "min": 0.002615624,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "8",
+       "runs": 257,
+       "mean": 0.0038974552762645917,
+       "min": 0.003842504,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "8",
+       "runs": 46,
+       "mean": 0.021833922434782608,
+       "min": 0.021412159,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "9",
+       "runs": 29,
+       "mean": 0.03501287548275862,
+       "min": 0.03470164,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "9",
+       "runs": 5,
+       "mean": 0.2068953308,
+       "min": 0.200323212,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "10",
+       "runs": 3,
+       "mean": 0.3538392703333333,
+       "min": 0.347851205,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "10",
+       "runs": 1,
+       "mean": 2.109258291,
+       "min": 2.109258291,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "11",
+       "runs": 1,
+       "mean": 3.838412236,
+       "min": 3.838412236,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "11",
+       "runs": 1,
+       "mean": 39.109656223,
+       "min": 39.109656223,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/det.cpp",
+     "points": [
+      {
+       "function": "primal",
+       "input": "5",
+       "runs": 621730,
+       "mean": 1.6084164814308462e-06,
+       "min": 1.274e-06,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "5",
+       "runs": 114037,
+       "mean": 8.769149740873576e-06,
+       "min": 7.243e-06,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "6",
+       "runs": 105265,
+       "mean": 9.499915546477936e-06,
+       "min": 7.876e-06,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "6",
+       "runs": 17326,
+       "mean": 5.771899388202701e-05,
+       "min": 5.2249e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "7",
+       "runs": 14571,
+       "mean": 6.863032345068973e-05,
+       "min": 6.2258e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "7",
+       "runs": 2126,
+       "mean": 0.00047041506914393224,
+       "min": 0.000437122,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "8",
+       "runs": 1886,
+       "mean": 0.0005304725959703074,
+       "min": 0.000497452,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "8",
+       "runs": 240,
+       "mean": 0.004174269370833333,
+       "min": 0.004088842,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "9",
+       "runs": 213,
+       "mean": 0.004699692943661972,
+       "min": 0.004611255,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "9",
+       "runs": 24,
+       "mean": 0.04281908604166666,
+       "min": 0.042071092,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "10",
+       "runs": 22,
+       "mean": 0.047430226,
+       "min": 0.046758821,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "10",
+       "runs": 3,
+       "mean": 0.475944061,
+       "min": 0.46906043,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "11",
+       "runs": 2,
+       "mean": 0.5209401575,
+       "min": 0.515398823,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "11",
+       "runs": 1,
+       "mean": 6.875576992,
+       "min": 6.875576992,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "gmm": {
+   "title": "Gaussian mixture model",
+   "primal": "objective",
+   "derivative": "jacobian",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/gmm",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Gmm.lean",
+     "points": [
+      {
+       "function": "objective",
+       "input": "2_5_1000",
+       "runs": 4854,
+       "mean": 0.00020604049505562423,
+       "min": 0.000187554,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_5_1000",
+       "runs": 952,
+       "mean": 0.0010514712720588236,
+       "min": 0.001020345,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_10_1000",
+       "runs": 2995,
+       "mean": 0.000333933370951586,
+       "min": 0.000323859,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_10_1000",
+       "runs": 508,
+       "mean": 0.0019718440492125983,
+       "min": 0.001891298,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_25_1000",
+       "runs": 1156,
+       "mean": 0.0008652289204152248,
+       "min": 0.000836744,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_25_1000",
+       "runs": 212,
+       "mean": 0.004721464424528301,
+       "min": 0.004490931,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_5_1000",
+       "runs": 3576,
+       "mean": 0.00027968547147651007,
+       "min": 0.00025975,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_5_1000",
+       "runs": 559,
+       "mean": 0.0017900725921288015,
+       "min": 0.001630334,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_50_1000",
+       "runs": 602,
+       "mean": 0.001662984161129568,
+       "min": 0.001607414,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_50_1000",
+       "runs": 113,
+       "mean": 0.008887599123893804,
+       "min": 0.008696125,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_10_1000",
+       "runs": 1768,
+       "mean": 0.0005659017064479639,
+       "min": 0.000477031,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_10_1000",
+       "runs": 300,
+       "mean": 0.003333628966666667,
+       "min": 0.003128447,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_5_1000",
+       "runs": 2380,
+       "mean": 0.00042026480294117644,
+       "min": 0.000344749,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_5_1000",
+       "runs": 386,
+       "mean": 0.002593026878238342,
+       "min": 0.002453941,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_5_1000",
+       "runs": 1769,
+       "mean": 0.0005655307625777276,
+       "min": 0.000470505,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_5_1000",
+       "runs": 254,
+       "mean": 0.003949739799212598,
+       "min": 0.003772661,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_100_1000",
+       "runs": 314,
+       "mean": 0.0031892835254777067,
+       "min": 0.003098436,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_100_1000",
+       "runs": 58,
+       "mean": 0.017438218913793102,
+       "min": 0.017065425,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_10_1000",
+       "runs": 1333,
+       "mean": 0.0007502384501125282,
+       "min": 0.000624021,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_10_1000",
+       "runs": 208,
+       "mean": 0.004813310264423077,
+       "min": 0.004644528,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_25_1000",
+       "runs": 835,
+       "mean": 0.00119774465748503,
+       "min": 0.00109368,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_25_1000",
+       "runs": 130,
+       "mean": 0.007704607115384615,
+       "min": 0.00739913,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_10_1000",
+       "runs": 967,
+       "mean": 0.0010347649224405377,
+       "min": 0.000905481,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_10_1000",
+       "runs": 133,
+       "mean": 0.0075304328496240604,
+       "min": 0.007246633,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_5_1000",
+       "runs": 790,
+       "mean": 0.0012664179607594938,
+       "min": 0.001081557,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_5_1000",
+       "runs": 104,
+       "mean": 0.009633749538461538,
+       "min": 0.009000316,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_50_1000",
+       "runs": 463,
+       "mean": 0.0021613398120950327,
+       "min": 0.002023293,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_50_1000",
+       "runs": 69,
+       "mean": 0.014657370333333334,
+       "min": 0.014237992,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_25_1000",
+       "runs": 599,
+       "mean": 0.001669520612687813,
+       "min": 0.001551826,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_25_1000",
+       "runs": 84,
+       "mean": 0.01190927579761905,
+       "min": 0.011525758,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_10_1000",
+       "runs": 412,
+       "mean": 0.0024283465339805825,
+       "min": 0.00224097,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_10_1000",
+       "runs": 48,
+       "mean": 0.02119315797916667,
+       "min": 0.018649939,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_25_1000",
+       "runs": 428,
+       "mean": 0.0023372418925233646,
+       "min": 0.00210475,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_25_1000",
+       "runs": 55,
+       "mean": 0.018466404345454542,
+       "min": 0.018124764,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_100_1000",
+       "runs": 237,
+       "mean": 0.00422746446835443,
+       "min": 0.004043424,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_100_1000",
+       "runs": 34,
+       "mean": 0.02955404338235294,
+       "min": 0.028550295,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_50_1000",
+       "runs": 333,
+       "mean": 0.0030111404834834835,
+       "min": 0.002876537,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_50_1000",
+       "runs": 34,
+       "mean": 0.029823994470588238,
+       "min": 0.022438637,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_50_1000",
+       "runs": 225,
+       "mean": 0.004448738422222222,
+       "min": 0.004179739,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_50_1000",
+       "runs": 28,
+       "mean": 0.036564574392857145,
+       "min": 0.03573268,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_25_1000",
+       "runs": 183,
+       "mean": 0.005479689163934426,
+       "min": 0.005107205,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_25_1000",
+       "runs": 20,
+       "mean": 0.05045258655,
+       "min": 0.047550567,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_100_1000",
+       "runs": 174,
+       "mean": 0.0057614694770114945,
+       "min": 0.005489353,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_100_1000",
+       "runs": 23,
+       "mean": 0.04497045052173913,
+       "min": 0.043764195,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_100_1000",
+       "runs": 116,
+       "mean": 0.00864845247413793,
+       "min": 0.008382012,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_100_1000",
+       "runs": 13,
+       "mean": 0.07866689746153846,
+       "min": 0.073366335,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_50_1000",
+       "runs": 89,
+       "mean": 0.011327448651685392,
+       "min": 0.010934546,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_50_1000",
+       "runs": 10,
+       "mean": 0.1042677414,
+       "min": 0.099029151,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_100_1000",
+       "runs": 41,
+       "mean": 0.024882456780487807,
+       "min": 0.022503252,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_100_1000",
+       "runs": 5,
+       "mean": 0.2045702076,
+       "min": 0.198955429,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/gmm.cpp",
+     "points": [
+      {
+       "function": "objective",
+       "input": "2_5_1000",
+       "runs": 8185,
+       "mean": 0.00012218465876603544,
+       "min": 0.00011749,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_5_1000",
+       "runs": 4631,
+       "mean": 0.00021597916259987043,
+       "min": 0.00020841,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_10_1000",
+       "runs": 4638,
+       "mean": 0.00021564878934885728,
+       "min": 0.000209163,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_10_1000",
+       "runs": 2230,
+       "mean": 0.0004485512130044843,
+       "min": 0.00042814,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_25_1000",
+       "runs": 2006,
+       "mean": 0.0004986416674975074,
+       "min": 0.000478581,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_25_1000",
+       "runs": 929,
+       "mean": 0.0010770487954790096,
+       "min": 0.001033736,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_5_1000",
+       "runs": 1532,
+       "mean": 0.0006529884960835509,
+       "min": 0.000636156,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_5_1000",
+       "runs": 955,
+       "mean": 0.0010478941570680627,
+       "min": 0.000995187,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_50_1000",
+       "runs": 1082,
+       "mean": 0.0009246036756007394,
+       "min": 0.000897997,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_50_1000",
+       "runs": 470,
+       "mean": 0.002127808682978723,
+       "min": 0.002046244,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_10_1000",
+       "runs": 786,
+       "mean": 0.0012737580063613232,
+       "min": 0.001267389,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_10_1000",
+       "runs": 487,
+       "mean": 0.0020571866652977413,
+       "min": 0.00201541,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_5_1000",
+       "runs": 835,
+       "mean": 0.0011981335532934134,
+       "min": 0.001188582,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_5_1000",
+       "runs": 419,
+       "mean": 0.0023887869284009546,
+       "min": 0.002364296,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_5_1000",
+       "runs": 346,
+       "mean": 0.002896206887283237,
+       "min": 0.002047384,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_5_1000",
+       "runs": 176,
+       "mean": 0.005705966943181818,
+       "min": 0.004781365,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "2_100_1000",
+       "runs": 561,
+       "mean": 0.0017849363155080212,
+       "min": 0.00173843,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "2_100_1000",
+       "runs": 242,
+       "mean": 0.004144203995867768,
+       "min": 0.004045884,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_10_1000",
+       "runs": 429,
+       "mean": 0.002335456888111888,
+       "min": 0.002322225,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_10_1000",
+       "runs": 207,
+       "mean": 0.004842491285024155,
+       "min": 0.004817779,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_25_1000",
+       "runs": 325,
+       "mean": 0.0030851605876923076,
+       "min": 0.003079511,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_25_1000",
+       "runs": 199,
+       "mean": 0.005034415929648241,
+       "min": 0.004939371,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_10_1000",
+       "runs": 234,
+       "mean": 0.004288624760683761,
+       "min": 0.004259056,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_10_1000",
+       "runs": 98,
+       "mean": 0.010219084132653062,
+       "min": 0.01016703,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_5_1000",
+       "runs": 196,
+       "mean": 0.00512463012244898,
+       "min": 0.004648601,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_5_1000",
+       "runs": 52,
+       "mean": 0.01951925921153846,
+       "min": 0.018164311,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_50_1000",
+       "runs": 162,
+       "mean": 0.006184858487654321,
+       "min": 0.00606422,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_50_1000",
+       "runs": 99,
+       "mean": 0.010106250757575758,
+       "min": 0.010064557,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_25_1000",
+       "runs": 169,
+       "mean": 0.005923539946745562,
+       "min": 0.005835444,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_25_1000",
+       "runs": 75,
+       "mean": 0.0133648564,
+       "min": 0.012798688,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_10_1000",
+       "runs": 82,
+       "mean": 0.012330270109756097,
+       "min": 0.011751774,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_10_1000",
+       "runs": 25,
+       "mean": 0.04133998808,
+       "min": 0.0383678,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_25_1000",
+       "runs": 91,
+       "mean": 0.011031819032967034,
+       "min": 0.010891191,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_25_1000",
+       "runs": 40,
+       "mean": 0.02545690305,
+       "min": 0.025273177,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "10_100_1000",
+       "runs": 83,
+       "mean": 0.012070265783132531,
+       "min": 0.012028339,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "10_100_1000",
+       "runs": 49,
+       "mean": 0.02063986920408163,
+       "min": 0.020593322,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_50_1000",
+       "runs": 83,
+       "mean": 0.012050583602409638,
+       "min": 0.011882099,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_50_1000",
+       "runs": 38,
+       "mean": 0.02693315576315789,
+       "min": 0.025533726,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_50_1000",
+       "runs": 50,
+       "mean": 0.02001193166,
+       "min": 0.019893604,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_50_1000",
+       "runs": 19,
+       "mean": 0.05432925131578947,
+       "min": 0.05303768,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_25_1000",
+       "runs": 43,
+       "mean": 0.023699734046511628,
+       "min": 0.023531949,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_25_1000",
+       "runs": 9,
+       "mean": 0.1187567568888889,
+       "min": 0.117461412,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "20_100_1000",
+       "runs": 43,
+       "mean": 0.023661632279069766,
+       "min": 0.023615843,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "20_100_1000",
+       "runs": 19,
+       "mean": 0.053341492,
+       "min": 0.05317647,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "32_100_1000",
+       "runs": 25,
+       "mean": 0.04044729828,
+       "min": 0.040312182,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "32_100_1000",
+       "runs": 9,
+       "mean": 0.11851762022222223,
+       "min": 0.117160268,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_50_1000",
+       "runs": 21,
+       "mean": 0.048448638333333335,
+       "min": 0.048295065,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_50_1000",
+       "runs": 4,
+       "mean": 0.267328208,
+       "min": 0.266216417,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "64_100_1000",
+       "runs": 9,
+       "mean": 0.12012167966666668,
+       "min": 0.119110326,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "64_100_1000",
+       "runs": 2,
+       "mean": 0.540090798,
+       "min": 0.538398477,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "ht": {
+   "title": "Hand tracking",
+   "primal": "objective",
+   "derivative": "jacobian",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/ht",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Ht.lean",
+     "points": [
+      {
+       "function": "objective",
+       "input": "hand1_t26_c100",
+       "runs": 1846,
+       "mean": 0.0005419821495124594,
+       "min": 0.000531525,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand1_t26_c100",
+       "runs": 65,
+       "mean": 0.015456207307692309,
+       "min": 0.01447327,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand2_t26_c192",
+       "runs": 1814,
+       "mean": 0.000551399157662624,
+       "min": 0.000537756,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand2_t26_c192",
+       "runs": 68,
+       "mean": 0.014858120779411765,
+       "min": 0.014533537,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand3_t26_c200",
+       "runs": 1827,
+       "mean": 0.0005476428122605364,
+       "min": 0.000538011,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand3_t26_c200",
+       "runs": 68,
+       "mean": 0.014803201647058823,
+       "min": 0.014552391,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand4_t26_c400",
+       "runs": 1781,
+       "mean": 0.0005617785367770916,
+       "min": 0.000547831,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand4_t26_c400",
+       "runs": 68,
+       "mean": 0.01488922325,
+       "min": 0.014654009,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand5_t26_c800",
+       "runs": 1715,
+       "mean": 0.0005833841020408163,
+       "min": 0.000568993,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand5_t26_c800",
+       "runs": 66,
+       "mean": 0.015274441272727273,
+       "min": 0.014972456,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand6_t26_c1600",
+       "runs": 1588,
+       "mean": 0.0006300221580604533,
+       "min": 0.000614047,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand6_t26_c1600",
+       "runs": 63,
+       "mean": 0.016008700365079367,
+       "min": 0.015729282,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand7_t26_c3200",
+       "runs": 1398,
+       "mean": 0.0007153765801144493,
+       "min": 0.000686847,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand7_t26_c3200",
+       "runs": 58,
+       "mean": 0.01752589775862069,
+       "min": 0.017020453,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand8_t26_c6400",
+       "runs": 1114,
+       "mean": 0.0008979536202872531,
+       "min": 0.000850389,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand8_t26_c6400",
+       "runs": 50,
+       "mean": 0.02016782186,
+       "min": 0.019820104,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand9_t26_c12800",
+       "runs": 807,
+       "mean": 0.0012402215130111523,
+       "min": 0.001171968,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand9_t26_c12800",
+       "runs": 39,
+       "mean": 0.026393111564102564,
+       "min": 0.025281503,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand10_t26_c25600",
+       "runs": 515,
+       "mean": 0.0019451491067961166,
+       "min": 0.00182143,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand10_t26_c25600",
+       "runs": 27,
+       "mean": 0.037283438,
+       "min": 0.036188812,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand11_t26_c51200",
+       "runs": 298,
+       "mean": 0.003360120174496644,
+       "min": 0.003199993,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand11_t26_c51200",
+       "runs": 17,
+       "mean": 0.06061602070588235,
+       "min": 0.058396377,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand12_t26_c100000",
+       "runs": 166,
+       "mean": 0.006039072963855422,
+       "min": 0.005800445,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand12_t26_c100000",
+       "runs": 9,
+       "mean": 0.11777380433333333,
+       "min": 0.10981879,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/ht.cpp",
+     "points": [
+      {
+       "function": "objective",
+       "input": "hand1_t26_c100",
+       "runs": 248,
+       "mean": 0.004033908806451613,
+       "min": 0.003973593,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand1_t26_c100",
+       "runs": 50,
+       "mean": 0.0202063225,
+       "min": 0.019889456,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand2_t26_c192",
+       "runs": 248,
+       "mean": 0.004039532379032258,
+       "min": 0.003952711,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand2_t26_c192",
+       "runs": 50,
+       "mean": 0.02017538666,
+       "min": 0.019815672,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand3_t26_c200",
+       "runs": 247,
+       "mean": 0.004051777566801619,
+       "min": 0.003961977,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand3_t26_c200",
+       "runs": 50,
+       "mean": 0.020089643980000002,
+       "min": 0.019792927,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand4_t26_c400",
+       "runs": 247,
+       "mean": 0.004055872732793522,
+       "min": 0.003968594,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand4_t26_c400",
+       "runs": 47,
+       "mean": 0.021527061085106384,
+       "min": 0.020022327,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand5_t26_c800",
+       "runs": 242,
+       "mean": 0.004133286400826447,
+       "min": 0.003992093,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand5_t26_c800",
+       "runs": 49,
+       "mean": 0.02073631151020408,
+       "min": 0.020459292,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand6_t26_c1600",
+       "runs": 246,
+       "mean": 0.004065497422764228,
+       "min": 0.003977704,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand6_t26_c1600",
+       "runs": 45,
+       "mean": 0.02227055988888889,
+       "min": 0.021532014,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand7_t26_c3200",
+       "runs": 246,
+       "mean": 0.004077687695121951,
+       "min": 0.00397875,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand7_t26_c3200",
+       "runs": 42,
+       "mean": 0.02396315123809524,
+       "min": 0.023577661,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand8_t26_c6400",
+       "runs": 245,
+       "mean": 0.004090286114285715,
+       "min": 0.004038251,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand8_t26_c6400",
+       "runs": 36,
+       "mean": 0.027965211222222223,
+       "min": 0.027305632,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand9_t26_c12800",
+       "runs": 235,
+       "mean": 0.0042713246723404255,
+       "min": 0.004099563,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand9_t26_c12800",
+       "runs": 29,
+       "mean": 0.03564658924137931,
+       "min": 0.034976475,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand10_t26_c25600",
+       "runs": 244,
+       "mean": 0.004104824418032787,
+       "min": 0.003986194,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand10_t26_c25600",
+       "runs": 20,
+       "mean": 0.05074452825,
+       "min": 0.049974584,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand11_t26_c51200",
+       "runs": 237,
+       "mean": 0.004233017649789029,
+       "min": 0.004144829,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand11_t26_c51200",
+       "runs": 13,
+       "mean": 0.08178538161538461,
+       "min": 0.079716769,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "hand12_t26_c100000",
+       "runs": 221,
+       "mean": 0.004527243289592761,
+       "min": 0.004445218,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "hand12_t26_c100000",
+       "runs": 8,
+       "mean": 0.14156631475,
+       "min": 0.13638163,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "kmeans": {
+   "title": "k-means",
+   "primal": "cost",
+   "derivative": "dir",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/kmeans",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/KMeans.lean",
+     "points": [
+      {
+       "function": "cost",
+       "input": "k=10,n=1000,d=8",
+       "runs": 71736,
+       "mean": 1.3940091557934649e-05,
+       "min": 1.2301e-05,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=1000,d=8",
+       "runs": 2567,
+       "mean": 0.0003895776197896377,
+       "min": 0.000348105,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=10,n=1000,d=16",
+       "runs": 45700,
+       "mean": 2.1882070415754924e-05,
+       "min": 1.8903e-05,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=1000,d=16",
+       "runs": 1878,
+       "mean": 0.0005325617236421725,
+       "min": 0.000415618,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=10,n=10000,d=8",
+       "runs": 6141,
+       "mean": 0.00016285202556586874,
+       "min": 0.000158776,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=10000,d=8",
+       "runs": 250,
+       "mean": 0.00400217988,
+       "min": 0.003653129,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=1000,d=8",
+       "runs": 8759,
+       "mean": 0.0001141700078776116,
+       "min": 0.000107642,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=1000,d=8",
+       "runs": 882,
+       "mean": 0.0011340669467120182,
+       "min": 0.001009778,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=10,n=10000,d=16",
+       "runs": 4467,
+       "mean": 0.00022390140899932842,
+       "min": 0.000214357,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=10000,d=16",
+       "runs": 221,
+       "mean": 0.004529998334841629,
+       "min": 0.004214348,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=1000,d=16",
+       "runs": 5584,
+       "mean": 0.00017909465974212034,
+       "min": 0.000174539,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=1000,d=16",
+       "runs": 779,
+       "mean": 0.001285074215661104,
+       "min": 0.001124183,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=10000,d=8",
+       "runs": 896,
+       "mean": 0.00111702503125,
+       "min": 0.001085209,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=10000,d=8",
+       "runs": 98,
+       "mean": 0.010252777051020408,
+       "min": 0.00965521,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=1000,d=8",
+       "runs": 961,
+       "mean": 0.0010414986690946931,
+       "min": 0.000948216,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=1000,d=8",
+       "runs": 153,
+       "mean": 0.006551599124183007,
+       "min": 0.006286867,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=10000,d=16",
+       "runs": 513,
+       "mean": 0.0019514889707602338,
+       "min": 0.001763234,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=10000,d=16",
+       "runs": 85,
+       "mean": 0.011858599964705882,
+       "min": 0.011112728,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=1000,d=16",
+       "runs": 600,
+       "mean": 0.0016687167583333334,
+       "min": 0.001593153,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=1000,d=16",
+       "runs": 138,
+       "mean": 0.007248017239130435,
+       "min": 0.007056355,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=10000,d=8",
+       "runs": 100,
+       "mean": 0.01003102417,
+       "min": 0.009853432,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=10000,d=8",
+       "runs": 16,
+       "mean": 0.064807972375,
+       "min": 0.062749864,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=10000,d=16",
+       "runs": 56,
+       "mean": 0.017941389785714287,
+       "min": 0.016568089,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=10000,d=16",
+       "runs": 14,
+       "mean": 0.07305380257142857,
+       "min": 0.068503764,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/kmeans.cpp",
+     "points": [
+      {
+       "function": "cost",
+       "input": "k=10,n=1000,d=8",
+       "runs": 24160,
+       "mean": 4.139074027317881e-05,
+       "min": 4.0731e-05,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=1000,d=8",
+       "runs": 15269,
+       "mean": 6.549351738817212e-05,
+       "min": 6.2343e-05,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=10,n=1000,d=16",
+       "runs": 11487,
+       "mean": 8.705766031165666e-05,
+       "min": 8.0004e-05,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=1000,d=16",
+       "runs": 8480,
+       "mean": 0.00011793172641509434,
+       "min": 0.000113892,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=10,n=10000,d=8",
+       "runs": 2431,
+       "mean": 0.00041146575195392845,
+       "min": 0.000407434,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=10000,d=8",
+       "runs": 1101,
+       "mean": 0.0009086311380563125,
+       "min": 0.000887915,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=1000,d=8",
+       "runs": 2397,
+       "mean": 0.00041729642177722154,
+       "min": 0.000412555,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=1000,d=8",
+       "runs": 1747,
+       "mean": 0.000572444151688609,
+       "min": 0.000545315,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=10,n=10000,d=16",
+       "runs": 1175,
+       "mean": 0.0008512530485106383,
+       "min": 0.000805386,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=10,n=10000,d=16",
+       "runs": 793,
+       "mean": 0.0012611228776796973,
+       "min": 0.001228921,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=1000,d=16",
+       "runs": 1244,
+       "mean": 0.000804367174437299,
+       "min": 0.000796203,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=1000,d=16",
+       "runs": 1057,
+       "mean": 0.0009467852213812678,
+       "min": 0.000934718,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=10000,d=8",
+       "runs": 232,
+       "mean": 0.0043275294612068966,
+       "min": 0.00413875,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=10000,d=8",
+       "runs": 186,
+       "mean": 0.005396240736559139,
+       "min": 0.005362889,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=1000,d=8",
+       "runs": 237,
+       "mean": 0.004225068282700422,
+       "min": 0.00403398,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=1000,d=8",
+       "runs": 222,
+       "mean": 0.0045227500630630624,
+       "min": 0.004321558,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=100,n=10000,d=16",
+       "runs": 122,
+       "mean": 0.008204901295081968,
+       "min": 0.007886294,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=100,n=10000,d=16",
+       "runs": 106,
+       "mean": 0.009440895849056604,
+       "min": 0.009362319,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=1000,d=16",
+       "runs": 126,
+       "mean": 0.007946925182539684,
+       "min": 0.00780833,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=1000,d=16",
+       "runs": 122,
+       "mean": 0.008242990909836066,
+       "min": 0.008203367,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=10000,d=8",
+       "runs": 24,
+       "mean": 0.043157285625,
+       "min": 0.040360455,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=10000,d=8",
+       "runs": 23,
+       "mean": 0.04400301339130435,
+       "min": 0.043635185,
+       "valid": true
+      },
+      {
+       "function": "cost",
+       "input": "k=1000,n=10000,d=16",
+       "runs": 13,
+       "mean": 0.07835038053846154,
+       "min": 0.078236857,
+       "valid": true
+      },
+      {
+       "function": "dir",
+       "input": "k=1000,n=10000,d=16",
+       "runs": 13,
+       "mean": 0.0821170003076923,
+       "min": 0.081955878,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "llsq": {
+   "title": "Linear least squares",
+   "primal": "primal",
+   "derivative": "gradient",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/llsq",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Llsq.lean",
+     "points": [
+      {
+       "function": "primal",
+       "input": "n=16,m=128",
+       "runs": 157190,
+       "mean": 6.361744665691202e-06,
+       "min": 6.126e-06,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=16,m=128",
+       "runs": 62268,
+       "mean": 1.6059690483073167e-05,
+       "min": 1.5462e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=32,m=128",
+       "runs": 80993,
+       "mean": 1.2346788549627745e-05,
+       "min": 1.2108e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=32,m=128",
+       "runs": 31488,
+       "mean": 3.1758802782012195e-05,
+       "min": 3.0609e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=64,m=128",
+       "runs": 40473,
+       "mean": 2.470805813752378e-05,
+       "min": 2.4134e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=64,m=128",
+       "runs": 15804,
+       "mean": 6.327892754998735e-05,
+       "min": 6.1023e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=128,m=128",
+       "runs": 20129,
+       "mean": 4.968193670823191e-05,
+       "min": 4.8128e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=128,m=128",
+       "runs": 7927,
+       "mean": 0.0001261638020688785,
+       "min": 0.000121844,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=256,m=128",
+       "runs": 10104,
+       "mean": 9.898003840063341e-05,
+       "min": 9.6945e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=256,m=128",
+       "runs": 3961,
+       "mean": 0.00025249071421358244,
+       "min": 0.000244233,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=512,m=128",
+       "runs": 5074,
+       "mean": 0.00019709848068584943,
+       "min": 0.000193865,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=512,m=128",
+       "runs": 1979,
+       "mean": 0.0005055399974734715,
+       "min": 0.000492836,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1024,m=128",
+       "runs": 2468,
+       "mean": 0.00040533784481361427,
+       "min": 0.000387725,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1024,m=128",
+       "runs": 986,
+       "mean": 0.0010146275020283975,
+       "min": 0.00098437,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=2048,m=128",
+       "runs": 1280,
+       "mean": 0.0007815694031249999,
+       "min": 0.000775386,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=2048,m=128",
+       "runs": 498,
+       "mean": 0.0020102326104417673,
+       "min": 0.001970338,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=4096,m=128",
+       "runs": 641,
+       "mean": 0.0015614604009360376,
+       "min": 0.001553732,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=4096,m=128",
+       "runs": 246,
+       "mean": 0.004066735967479675,
+       "min": 0.003982163,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=8196,m=128",
+       "runs": 320,
+       "mean": 0.0031311944656250003,
+       "min": 0.0031129,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=8196,m=128",
+       "runs": 125,
+       "mean": 0.008044320576,
+       "min": 0.007982097,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=16392,m=128",
+       "runs": 161,
+       "mean": 0.0062400050310559,
+       "min": 0.006226739,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=16392,m=128",
+       "runs": 63,
+       "mean": 0.01606554757142857,
+       "min": 0.015953288,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/llsq.cpp",
+     "points": [
+      {
+       "function": "primal",
+       "input": "n=16,m=128",
+       "runs": 245489,
+       "mean": 4.0735101939394435e-06,
+       "min": 3.907e-06,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=16,m=128",
+       "runs": 133827,
+       "mean": 7.47233878066459e-06,
+       "min": 7.069e-06,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=32,m=128",
+       "runs": 124230,
+       "mean": 8.049631192143605e-06,
+       "min": 7.784e-06,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=32,m=128",
+       "runs": 67001,
+       "mean": 1.4925259802092505e-05,
+       "min": 1.4115e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=64,m=128",
+       "runs": 62482,
+       "mean": 1.600483246374956e-05,
+       "min": 1.5463e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=64,m=128",
+       "runs": 33558,
+       "mean": 2.979922185469933e-05,
+       "min": 2.8156e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=128,m=128",
+       "runs": 31689,
+       "mean": 3.155676228344221e-05,
+       "min": 3.0931e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=128,m=128",
+       "runs": 17227,
+       "mean": 5.805042218610321e-05,
+       "min": 5.6133e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=256,m=128",
+       "runs": 15573,
+       "mean": 6.421464688884608e-05,
+       "min": 6.2243e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=256,m=128",
+       "runs": 8489,
+       "mean": 0.0001178125508304865,
+       "min": 0.000112073,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=512,m=128",
+       "runs": 7766,
+       "mean": 0.00012877756734483648,
+       "min": 0.000126251,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=512,m=128",
+       "runs": 4233,
+       "mean": 0.00023623986439877154,
+       "min": 0.000225473,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1024,m=128",
+       "runs": 3902,
+       "mean": 0.00025629648667350075,
+       "min": 0.000251134,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1024,m=128",
+       "runs": 2098,
+       "mean": 0.00047685626310772165,
+       "min": 0.000454778,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=2048,m=128",
+       "runs": 1962,
+       "mean": 0.0005099092910295617,
+       "min": 0.000502673,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=2048,m=128",
+       "runs": 1072,
+       "mean": 0.0009330196119402984,
+       "min": 0.000908204,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=4096,m=128",
+       "runs": 986,
+       "mean": 0.001014645831643002,
+       "min": 0.00100498,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=4096,m=128",
+       "runs": 539,
+       "mean": 0.0018584608794063081,
+       "min": 0.001820009,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=8196,m=128",
+       "runs": 486,
+       "mean": 0.0020615149362139917,
+       "min": 0.002014941,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=8196,m=128",
+       "runs": 270,
+       "mean": 0.003704599348148148,
+       "min": 0.003642222,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=16392,m=128",
+       "runs": 243,
+       "mean": 0.004116063633744856,
+       "min": 0.004036697,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=16392,m=128",
+       "runs": 136,
+       "mean": 0.007379222764705882,
+       "min": 0.007288154,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "lse": {
+   "title": "Log-sum-exp",
+   "primal": "primal",
+   "derivative": "gradient",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/lse",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Lse.lean",
+     "points": [
+      {
+       "function": "primal",
+       "input": "n=2500",
+       "runs": 53059,
+       "mean": 1.8847221357356908e-05,
+       "min": 1.814e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=2500",
+       "runs": 27885,
+       "mean": 3.586198988703604e-05,
+       "min": 3.4514e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=5000",
+       "runs": 26572,
+       "mean": 3.7634535300316124e-05,
+       "min": 3.5886e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=5000",
+       "runs": 13963,
+       "mean": 7.162239024564922e-05,
+       "min": 6.8951e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000",
+       "runs": 13213,
+       "mean": 7.56848840535836e-05,
+       "min": 7.1437e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000",
+       "runs": 7005,
+       "mean": 0.00014275780256959317,
+       "min": 0.000138561,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=20000",
+       "runs": 6633,
+       "mean": 0.00015076926202321726,
+       "min": 0.000145543,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=20000",
+       "runs": 3380,
+       "mean": 0.00029590424792899406,
+       "min": 0.000281036,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=40000",
+       "runs": 3301,
+       "mean": 0.0003030148427749167,
+       "min": 0.000295443,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=40000",
+       "runs": 1867,
+       "mean": 0.0005356592603106588,
+       "min": 0.000445472,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=80000",
+       "runs": 1662,
+       "mean": 0.0006017197581227436,
+       "min": 0.00059265,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=80000",
+       "runs": 1049,
+       "mean": 0.0009533375176358438,
+       "min": 0.000839828,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=160000",
+       "runs": 855,
+       "mean": 0.0011708299988304092,
+       "min": 0.001158311,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=160000",
+       "runs": 550,
+       "mean": 0.0018187778163636364,
+       "min": 0.001619611,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=320000",
+       "runs": 418,
+       "mean": 0.0023929529593301434,
+       "min": 0.002302939,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=320000",
+       "runs": 290,
+       "mean": 0.0034521616862068965,
+       "min": 0.003262224,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=640000",
+       "runs": 205,
+       "mean": 0.004882793643902439,
+       "min": 0.004814959,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=640000",
+       "runs": 149,
+       "mean": 0.006752911510067114,
+       "min": 0.006483095,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1280000",
+       "runs": 104,
+       "mean": 0.00968693575,
+       "min": 0.009639722,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1280000",
+       "runs": 62,
+       "mean": 0.016307909161290324,
+       "min": 0.01331334,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/lse.cpp",
+     "points": [
+      {
+       "function": "primal",
+       "input": "n=2500",
+       "runs": 56435,
+       "mean": 1.7719775139541062e-05,
+       "min": 1.7529e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=2500",
+       "runs": 49092,
+       "mean": 2.0369980505988756e-05,
+       "min": 2.0056e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=5000",
+       "runs": 28084,
+       "mean": 3.5607661871528274e-05,
+       "min": 3.5028e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=5000",
+       "runs": 24464,
+       "mean": 4.087647437050359e-05,
+       "min": 4.011e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000",
+       "runs": 14086,
+       "mean": 7.099407077949737e-05,
+       "min": 7.0339e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000",
+       "runs": 12157,
+       "mean": 8.22590930328206e-05,
+       "min": 8.0187e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=20000",
+       "runs": 6998,
+       "mean": 0.0001428987432123464,
+       "min": 0.00014052,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=20000",
+       "runs": 6116,
+       "mean": 0.00016350991334205362,
+       "min": 0.000160385,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=40000",
+       "runs": 3508,
+       "mean": 0.00028507382639680727,
+       "min": 0.000280923,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=40000",
+       "runs": 3102,
+       "mean": 0.00032241579239200514,
+       "min": 0.000320813,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=80000",
+       "runs": 1770,
+       "mean": 0.0005650289593220339,
+       "min": 0.000561505,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=80000",
+       "runs": 1536,
+       "mean": 0.000651051888671875,
+       "min": 0.000641929,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=160000",
+       "runs": 880,
+       "mean": 0.0011375034647727272,
+       "min": 0.001127168,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=160000",
+       "runs": 769,
+       "mean": 0.0013020347659297791,
+       "min": 0.001286458,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=320000",
+       "runs": 439,
+       "mean": 0.0022827668428246017,
+       "min": 0.002253569,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=320000",
+       "runs": 380,
+       "mean": 0.002637558155263158,
+       "min": 0.002577603,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=640000",
+       "runs": 217,
+       "mean": 0.004613045737327189,
+       "min": 0.004509276,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=640000",
+       "runs": 190,
+       "mean": 0.005288851036842105,
+       "min": 0.005180848,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1280000",
+       "runs": 111,
+       "mean": 0.009070802666666666,
+       "min": 0.009017405,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1280000",
+       "runs": 95,
+       "mean": 0.010573959189473684,
+       "min": 0.010396675,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "lstm": {
+   "title": "LSTM",
+   "primal": "objective",
+   "derivative": "jacobian",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/lstm",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Lstm.lean",
+     "points": [
+      {
+       "function": "objective",
+       "input": "l=2,c=1024",
+       "runs": 366,
+       "mean": 0.0027354009262295083,
+       "min": 0.002712803,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=2,c=1024",
+       "runs": 79,
+       "mean": 0.01281408493670886,
+       "min": 0.012630878,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=4,c=1024",
+       "runs": 205,
+       "mean": 0.004899177546341463,
+       "min": 0.004864361,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=4,c=1024",
+       "runs": 41,
+       "mean": 0.024992773536585366,
+       "min": 0.024476575,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=6,c=1024",
+       "runs": 134,
+       "mean": 0.0074907703582089554,
+       "min": 0.007212144,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=6,c=1024",
+       "runs": 27,
+       "mean": 0.037926551370370376,
+       "min": 0.036728863,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=2,c=4096",
+       "runs": 91,
+       "mean": 0.011023377131868132,
+       "min": 0.01095053,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=2,c=4096",
+       "runs": 19,
+       "mean": 0.054528678,
+       "min": 0.053082825,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=2,c=8192",
+       "runs": 46,
+       "mean": 0.02211463747826087,
+       "min": 0.021996678,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=2,c=8192",
+       "runs": 9,
+       "mean": 0.111418403,
+       "min": 0.1075023,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=4,c=4096",
+       "runs": 50,
+       "mean": 0.0202709995,
+       "min": 0.019986592,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=4,c=4096",
+       "runs": 10,
+       "mean": 0.1039207922,
+       "min": 0.101385712,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=6,c=4096",
+       "runs": 35,
+       "mean": 0.02877993057142857,
+       "min": 0.028673004,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=6,c=4096",
+       "runs": 7,
+       "mean": 0.1521287172857143,
+       "min": 0.149743095,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=4,c=8192",
+       "runs": 25,
+       "mean": 0.040231870479999994,
+       "min": 0.039569711,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=4,c=8192",
+       "runs": 5,
+       "mean": 0.20751440780000002,
+       "min": 0.20467701,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=6,c=8192",
+       "runs": 18,
+       "mean": 0.057512604833333335,
+       "min": 0.057321373,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=6,c=8192",
+       "runs": 4,
+       "mean": 0.3069479085,
+       "min": 0.30158484,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/lstm.cpp",
+     "points": [
+      {
+       "function": "objective",
+       "input": "l=2,c=1024",
+       "runs": 407,
+       "mean": 0.0024604072825552825,
+       "min": 0.002410889,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=2,c=1024",
+       "runs": 71,
+       "mean": 0.014208179028169014,
+       "min": 0.014003257,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=4,c=1024",
+       "runs": 217,
+       "mean": 0.004625922737327189,
+       "min": 0.004564404,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=4,c=1024",
+       "runs": 21,
+       "mean": 0.048148752952380955,
+       "min": 0.04642973,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=6,c=1024",
+       "runs": 146,
+       "mean": 0.00688528798630137,
+       "min": 0.006839489,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=6,c=1024",
+       "runs": 10,
+       "mean": 0.10653549790000001,
+       "min": 0.106138422,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=2,c=4096",
+       "runs": 107,
+       "mean": 0.009430869644859813,
+       "min": 0.009400473,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=2,c=4096",
+       "runs": 18,
+       "mean": 0.056298269166666665,
+       "min": 0.055777032,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=2,c=8192",
+       "runs": 55,
+       "mean": 0.01845453556363636,
+       "min": 0.018405368,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=2,c=8192",
+       "runs": 9,
+       "mean": 0.11135507577777777,
+       "min": 0.111098474,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=4,c=4096",
+       "runs": 54,
+       "mean": 0.018537019925925925,
+       "min": 0.018490314,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=4,c=4096",
+       "runs": 6,
+       "mean": 0.18639738016666665,
+       "min": 0.186080675,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=6,c=4096",
+       "runs": 37,
+       "mean": 0.02772602472972973,
+       "min": 0.02727966,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=6,c=4096",
+       "runs": 3,
+       "mean": 0.4291921726666667,
+       "min": 0.426259388,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=4,c=8192",
+       "runs": 28,
+       "mean": 0.03673739275,
+       "min": 0.036640797,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=4,c=8192",
+       "runs": 3,
+       "mean": 0.3755599853333333,
+       "min": 0.373654619,
+       "valid": true
+      },
+      {
+       "function": "objective",
+       "input": "l=6,c=8192",
+       "runs": 19,
+       "mean": 0.053932667157894736,
+       "min": 0.053848486,
+       "valid": true
+      },
+      {
+       "function": "jacobian",
+       "input": "l=6,c=8192",
+       "runs": 2,
+       "mean": 0.851164964,
+       "min": 0.850891102,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "ode": {
+   "title": "ODE",
+   "primal": "primal",
+   "derivative": "gradient",
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/ode",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Ode.lean",
+     "points": [
+      {
+       "function": "primal",
+       "input": "n=1000,s=1",
+       "runs": 66352,
+       "mean": 1.5071137554256089e-05,
+       "min": 1.4632e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1000,s=1",
+       "runs": 24349,
+       "mean": 4.107081116267609e-05,
+       "min": 3.8588e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1000,s=10",
+       "runs": 6833,
+       "mean": 0.00014635631845455875,
+       "min": 0.000144379,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1000,s=10",
+       "runs": 2448,
+       "mean": 0.0004085163635620915,
+       "min": 0.000389909,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000,s=1",
+       "runs": 6099,
+       "mean": 0.0001639767414330218,
+       "min": 0.000158873,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000,s=1",
+       "runs": 2320,
+       "mean": 0.00043111402241379306,
+       "min": 0.000409617,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1000,s=100",
+       "runs": 591,
+       "mean": 0.0016930289238578679,
+       "min": 0.00165498,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1000,s=100",
+       "runs": 216,
+       "mean": 0.004638314361111111,
+       "min": 0.004441856,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000,s=10",
+       "runs": 620,
+       "mean": 0.0016130752887096775,
+       "min": 0.001578052,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000,s=10",
+       "runs": 230,
+       "mean": 0.004363119734782609,
+       "min": 0.004281749,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=100000,s=1",
+       "runs": 462,
+       "mean": 0.0021669158614718615,
+       "min": 0.001851549,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=100000,s=1",
+       "runs": 164,
+       "mean": 0.006103757,
+       "min": 0.005254706,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000,s=100",
+       "runs": 62,
+       "mean": 0.01615328101612903,
+       "min": 0.01599724,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000,s=100",
+       "runs": 19,
+       "mean": 0.053864840578947366,
+       "min": 0.048980783,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=100000,s=10",
+       "runs": 48,
+       "mean": 0.02098916422916667,
+       "min": 0.01892212,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=100000,s=10",
+       "runs": 18,
+       "mean": 0.055950548555555556,
+       "min": 0.053891059,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=100000,s=100",
+       "runs": 5,
+       "mean": 0.2083418872,
+       "min": 0.205304956,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=100000,s=100",
+       "runs": 2,
+       "mean": 0.6401994005,
+       "min": 0.638023143,
+       "valid": true
+      }
+     ]
+    },
+    "manual": {
+     "source": "https://github.com/gradbench/gradbench/blob/main/tools/manual/ode.cpp",
+     "points": [
+      {
+       "function": "primal",
+       "input": "n=1000,s=1",
+       "runs": 272209,
+       "mean": 3.673654034216356e-06,
+       "min": 3.293e-06,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1000,s=1",
+       "runs": 306116,
+       "mean": 3.266736622718185e-06,
+       "min": 3.191e-06,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1000,s=10",
+       "runs": 33199,
+       "mean": 3.012177716196271e-05,
+       "min": 2.5834e-05,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1000,s=10",
+       "runs": 308538,
+       "mean": 3.241093777751849e-06,
+       "min": 3.191e-06,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000,s=1",
+       "runs": 6326,
+       "mean": 0.00015807892032880175,
+       "min": 0.00012865,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000,s=1",
+       "runs": 35749,
+       "mean": 2.797291493468349e-05,
+       "min": 2.7848e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=1000,s=100",
+       "runs": 2555,
+       "mean": 0.0003914616422700587,
+       "min": 0.000365541,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=1000,s=100",
+       "runs": 300064,
+       "mean": 3.332630688786392e-06,
+       "min": 3.252e-06,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000,s=10",
+       "runs": 2077,
+       "mean": 0.00048164857246027926,
+       "min": 0.000463698,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000,s=10",
+       "runs": 35707,
+       "mean": 2.800576368779231e-05,
+       "min": 2.785e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=100000,s=1",
+       "runs": 539,
+       "mean": 0.001855317263450835,
+       "min": 0.001801119,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=100000,s=1",
+       "runs": 3611,
+       "mean": 0.0002769879149819994,
+       "min": 0.000273851,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=10000,s=100",
+       "runs": 268,
+       "mean": 0.003741792578358209,
+       "min": 0.003587022,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=10000,s=100",
+       "runs": 35745,
+       "mean": 2.7976363015806408e-05,
+       "min": 2.7852e-05,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=100000,s=10",
+       "runs": 126,
+       "mean": 0.007984369182539683,
+       "min": 0.007660682,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=100000,s=10",
+       "runs": 3611,
+       "mean": 0.000276991312655774,
+       "min": 0.000273851,
+       "valid": true
+      },
+      {
+       "function": "primal",
+       "input": "n=100000,s=100",
+       "runs": 15,
+       "mean": 0.0669638942,
+       "min": 0.066275187,
+       "valid": true
+      },
+      {
+       "function": "gradient",
+       "input": "n=100000,s=100",
+       "runs": 3608,
+       "mean": 0.0002771657619179601,
+       "min": 0.000273875,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "particle": {
+   "title": "Particle",
+   "primal": null,
+   "derivative": null,
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/particle",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Particle.lean",
+     "points": [
+      {
+       "function": "rr",
+       "input": "w=0",
+       "runs": 53,
+       "mean": 0.019146310641509432,
+       "min": 0.018911641,
+       "valid": true
+      },
+      {
+       "function": "ff",
+       "input": "w=0",
+       "runs": 105,
+       "mean": 0.009588401647619049,
+       "min": 0.00944388,
+       "valid": true
+      },
+      {
+       "function": "fr",
+       "input": "w=0",
+       "runs": 107,
+       "mean": 0.009407992392523365,
+       "min": 0.009215325,
+       "valid": true
+      },
+      {
+       "function": "rf",
+       "input": "w=0",
+       "runs": 55,
+       "mean": 0.01847181158181818,
+       "min": 0.018291844,
+       "valid": true
+      }
+     ]
+    }
+   }
+  },
+  "saddle": {
+   "title": "Saddle point",
+   "primal": null,
+   "derivative": null,
+   "eval": "https://github.com/gradbench/gradbench/tree/main/evals/saddle",
+   "tools": {
+    "scilean": {
+     "source": "https://github.com/scilean/NumLeanAD/blob/edb52710c3bbdfbeb43e5454efabb116f8edbe7d/Benchmarks/NumLeanADGradBench/Saddle.lean",
+     "points": [
+      {
+       "function": "rr",
+       "input": "w=0",
+       "runs": 127,
+       "mean": 0.007935769401574803,
+       "min": 0.007822361,
+       "valid": true
+      },
+      {
+       "function": "ff",
+       "input": "w=0",
+       "runs": 90,
+       "mean": 0.011127071466666668,
+       "min": 0.011036024,
+       "valid": true
+      },
+      {
+       "function": "fr",
+       "input": "w=0",
+       "runs": 127,
+       "mean": 0.007897712574803149,
+       "min": 0.007810288,
+       "valid": true
+      },
+      {
+       "function": "rf",
+       "input": "w=0",
+       "runs": 91,
+       "mean": 0.011079684483516483,
+       "min": 0.010929413,
+       "valid": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

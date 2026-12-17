@@ -12,7 +12,8 @@ and publishes them on every push to `main` and every night.
 | `manual/` | [SciLeanManual](https://github.com/scilean/SciLeanManual), Verso |
 | `blog/<number>/` | [SciLeanBlog](https://github.com/scilean/SciLeanBlog), one Lean project per post; `scripts/blog_posts.py` puts each into the header, footer and style of the site |
 | `blog/index.html` | `scripts/blog_index.py`, from the posts in `blog/` |
-| `benchmarks/index.html`, `benchmarks/ad/` | written by hand in this repository: the overview of the benchmarks and the AD section (GradBench, no results yet) |
+| `benchmarks/index.html` | written by hand in this repository: the overview of the benchmarks |
+| `benchmarks/ad/` | the AD viewer (GradBench), in this repository; `results.json` comes from the logs of a GradBench run by `scripts/ad_results.py` |
 | `benchmarks/blas/` (not committed) | [NumLeanPerf](https://github.com/scilean/NumLeanPerf), `benchmarks/site` and `benchmarks/results` |
 | `nativefalse/` (not committed) | [NumLeanNativeFalse](https://github.com/scilean/NumLeanNativeFalse), `scripts/site.py`; `scripts/frame_page.py`, see below |
 
