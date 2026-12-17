@@ -100,8 +100,7 @@
 
 <section id="libraries">
   <div class="wrap">
-    <h2>The libraries</h2>
-    <p class="intro">NumLeanAD, NumLeanOpenCL and SciLean build on NumLean, which builds on Mathlib.</p>
+    <h2>The libraries</h2>    
     <div class="libraries">
       <article class="library">
         <div><h3>NumLean</h3><div class="role">Arrays and kernels</div></div>
@@ -127,8 +126,7 @@
             produce the derivative as a program, together with a proof that it is the derivative.</p>
           <ul>
             <li>Forward and reverse mode</li>
-            <li>Derivatives keep the shared subexpressions of the program, so they do not blow up in size</li>
-            <li>Proved at ℝ, runs at <code>Float64</code> and <code>Float32</code></li>
+            <li>Proved at ℝ, runs at <code>Float</code></li>
           </ul>
         </div>
         <div class="links">
@@ -205,21 +203,17 @@
 
 <section id="testing">
   <div class="wrap">
-    <h2>Benchmarks and soundness</h2>
-    <p class="intro">How fast the compiled code is, and whether it computes what the theorems say.</p>
+    <h2>Benchmarks and soundness of compiled code</h2>
     <div class="columns">
       <div>
         <h3><a href="benchmarks/">Benchmarks</a></h3>
         <p>BLAS operations in plain Lean and with NumLean, on the CPU and the GPU, timed against C, OpenBLAS and
           cuBLAS, and automatic differentiation on the problems of GradBench.</p>
-        <a class="more" href="https://github.com/scilean/NumLeanPerf">NumLeanPerf on GitHub</a>
       </div>
       <div>
-        <h3><a href="nativefalse/">Native soundness</a></h3>
+        <h3><a href="nativefalse/">Soundness of complied code</a></h3>
         <p>Some definitions of NumLean and NumLeanOpenCL run as C or OpenCL code that Lean does not check against
-          the definition. These tests search for inputs where the two disagree, and list what they found on each machine. Proofs checked by Lean's kernel do not depend on that code. Only proofs by
-          <code>native_decide</code> do.</p>
-        <a class="more" href="https://github.com/scilean/NumLeanNativeFalse">NumLeanNativeFalse on GitHub</a>
+          the definition checked by the kernel. These tests search for inputs where the two disagree, and list what they found on each machine.</p>
       </div>
     </div>
   </div>
@@ -230,8 +224,7 @@
   <div class="wrap">
     <div class="about">
       <a class="mark" href="./">SciLean</a>
-      <p>Scientific computing in Lean 4. Questions and ideas are welcome on the
-        <a href="https://leanprover.zulipchat.com/">Lean Zulip</a>.</p>
+      <p>Scientific computing in Lean 4.</p>
       <p>The libraries are released under the Apache License 2.0.</p>
     </div>
     <div>
