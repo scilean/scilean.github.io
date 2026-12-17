@@ -60,4 +60,5 @@ td.skip{color:var(--muted)}
 @media (max-width:40rem){.controls label,.controls select{width:100%;max-width:100%}}
 .links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0}
 .links a{font-weight:600}
-.note{margin-top:2rem}
+.note{margin:0 0 1.5rem}
+#links{margin:1rem 0 0}
