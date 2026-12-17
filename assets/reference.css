@@ -39,7 +39,10 @@ main .module-name{margin:.5rem 0 1rem;font:600 1.5rem/1.3 var(--serif);overflow-
 #search_results .result_link,#search_results .result_doc{border-bottom-color:var(--line)}
 
 /* the columns beside the text */
-.nav,.internal_nav{font-size:.95rem;line-height:1.45}
+/* The smaller font goes on the contents, not on the columns: doc-gen4 places the columns by --content-width,
+   clamp(20em,55vw,60em), measured in the em of each element, so a column with a smaller font would be placed for a
+   narrower text and cover its edges. */
+.nav > :not(.navframe),.internal_nav > *{font-size:.95rem;line-height:1.45}
 .nav{left:max(1rem,var(--dist-to-edge))}
 .nav h3{font-size:1.05rem;margin-top:1.2rem}
 .nav summary::marker{color:var(--muted)}
