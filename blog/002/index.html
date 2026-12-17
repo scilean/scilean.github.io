@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciLean by example: the ground state of a crystal · SciLean</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}</script>
+<!-- verso-head -->
+<style>:root { --justify-important: left; }</style><base href="../.././"><style>:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue", "Segoe UI", "Roboto", Arial, sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue", "Segoe UI", "Roboto", Arial, sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+
+    /** Text colors **/
+    --verso-text-color: black;
+    --verso-code-color: black;
+    --verso-structure-color: black;
+
+    /** Selected items (e.g. search results) */
+    --verso-selected-color: #def;
+
+    /** Tooltips **/
+    /*
+    These colors are used for the tooltips that display documentation and messages for code,
+    and for the equivalent popups that are shown when scripts are unavailable. The
+    severity-specific tooltip colors below default to the foreground and background given
+    here. The separator color draws the rule between sections of a tooltip's content.
+    */
+    --verso-tooltip-color: black;
+    --verso-tooltip-bg-color: #e5e5e5;
+    --verso-tooltip-border-color: black;
+    --verso-tooltip-separator-color: #ccc;
+
+    /** Message colors **/
+    /*
+    These colors are used to render Lean's feedback. Each severity (info, warning, error)
+    has four sets of related styles:
+
+    - The affected code itself: foreground and background, both at rest and while hovered,
+      plus the indicator color, which draws the wavy underline marking that a message is
+      present.
+    - The text of the message, via the message color.
+    - The tooltip that displays the message: foreground, background, and border. The border
+      color also draws the accent bar next to a message when it is shown without scripts,
+      and the background also colors the tooltip's arrow.
+    - The marker bar in the margin of output blocks, via the output color.
+    */
+    --verso-code-info-color: currentcolor;
+    --verso-code-info-bg-color: transparent;
+    --verso-code-info-hover-color: currentcolor;
+    --verso-code-info-hover-bg-color: #4777ff;
+    --verso-info-indicator-color: #4777ff;
+    --verso-message-info-color: black;
+    --verso-tooltip-info-color: var(--verso-tooltip-color);
+    --verso-tooltip-info-bg-color: var(--verso-tooltip-bg-color);
+    --verso-tooltip-info-border-color: #4777ff;
+    --verso-output-info-color: var(--verso-info-indicator-color);
+
+    --verso-code-warning-color: currentcolor;
+    --verso-code-warning-bg-color: transparent;
+    --verso-code-warning-hover-color: currentcolor;
+    --verso-code-warning-hover-bg-color: #ffd580;
+    --verso-warning-indicator-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+    --verso-message-warning-color: black;
+    --verso-tooltip-warning-color: var(--verso-tooltip-color);
+    --verso-tooltip-warning-bg-color: var(--verso-tooltip-bg-color);
+    --verso-tooltip-warning-border-color: #ffd580;
+    --verso-output-warning-color: var(--verso-warning-indicator-color);
+
+    --verso-code-error-color: currentcolor;
+    --verso-code-error-bg-color: transparent;
+    --verso-code-error-hover-color: currentcolor;
+    --verso-code-error-hover-bg-color: #ffb3b3;
+    --verso-error-indicator-color: #ff0000;
+    --verso-message-error-color: #cc0000;
+    --verso-tooltip-error-color: var(--verso-tooltip-color);
+    --verso-tooltip-error-bg-color: var(--verso-tooltip-bg-color);
+    --verso-tooltip-error-border-color: #ffb3b3;
+    --verso-output-error-color: var(--verso-error-indicator-color);
+
+    /** Proof states **/
+    /*
+    These colors are used for the proof state displays that can be expanded inside of proofs
+    and shown in tooltips. The toggle colors are used for the control that expands and
+    collapses a proof state.
+    */
+    --verso-tactic-state-color: black;
+    --verso-tactic-state-bg-color: white;
+    --verso-tactic-state-border-color: #888888;
+    --verso-tactic-toggle-color: #bbbbbb;
+    --verso-tactic-toggle-checked-color: #999999;
+
+    /** Code Highlighting **/
+    /*
+    These variables control the rendering of Lean code emitted by Verso. Each category that can be
+    highlighted supports the customization of color, weight, style, and family.
+    */
+    /* Constants (e.g. `List` or `id` or `none`) */
+    --verso-code-const-color: var(--verso-code-color);
+    --verso-code-const-weight: normal;
+    --verso-code-const-style: normal;
+    --verso-code-const-font-family: var(--verso-code-font-family);
+
+    /* Keywords/atoms (e.g. `for` or `def` or `induction`) */
+    --verso-code-keyword-color: var(--verso-code-color);
+    --verso-code-keyword-weight: bold;
+    --verso-code-keyword-style: normal;
+    --verso-code-keyword-font-family: var(--verso-code-font-family);
+
+    /* Local bindings (e.g. `x` in `let x := 5`) */
+    --verso-code-var-color: var(--verso-code-color);
+    --verso-code-var-weight: normal;
+    --verso-code-var-style: italic;
+    --verso-code-var-font-family: var(--verso-code-font-family);
+
+    /* The background of interactive code while hovered (hoverable tokens, occurrences of a
+       hovered binding, and the tactics that expand to a proof state) */
+    --verso-code-hover-bg-color: #eeeeee;
+}
+</style><script>
+      
+document.addEventListener("DOMContentLoaded", () => {
+    for (const m of document.querySelectorAll(".math.inline")) {
+        katex.render(m.textContent, m, {throwOnError: false, displayMode: false});
+    }
+    for (const m of document.querySelectorAll(".math.display")) {
+        katex.render(m.textContent, m, {throwOnError: false, displayMode: true});
+    }
+});
+</script>
+    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js" integrity="sha384-zbcZAIxlvJtNE3Dp5nxLXdXtXyxwOdnILY1TDPVmKFhl4r4nSUG1r8bcFXGVa4Te" crossorigin="anonymous"></script>
+<!-- /verso-head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="" aria-label="SciLean home">
+      <img class="theme-light" src="assets/brand/mark-light.svg" alt="">
+      <img class="theme-dark" src="assets/brand/mark-dark.svg" alt="">
+      SciLean
+    </a>
+    <nav>
+      <a href="#libraries">Libraries</a>
+      <a href="manual/">Manual</a>
+      <a href="reference/">Reference</a>
+      <a href="blog/">Blog</a>
+      <a href="benchmarks/">Benchmarks</a>
+    </nav>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark">
+      <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="icon-button" href="https://github.com/scilean" aria-label="SciLean on GitHub">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="post">
+<!-- post -->
+<h1>
+        SciLean by example: the ground state of a crystal</h1>
+      <div class="metadata">
+        <div class="authors">
+          <span class="author">Tomáš Skřivan</span></div>
+        <div class="date">
+          2026-12-17</div>
+        </div>
+      <p>
+        In the <a href="blog/001/">announcement of NumLean and SciLean</a> I argued that with AI and Lean we can focus on formulating scientific problems mathematically and on stating in what approximate sense we want them solved, and let the computer produce the code, with a formal guarantee that it computes what we asked for. In this post I show what such a workflow looks like on a small example.</p>
+      <p>
+        Let's study the behavior of an electron in a crystal. For the sake of exposition, we will consider only a very simplified, one-dimensional version of the problem.</p>
+      <p>
+        The dynamics of the electron is described by the Schrödinger equation, in which the crystal structure enters through an <code class="math inline">L</code>-periodic potential <code class="math inline">V</code>. In units where <code class="math inline">\hbar = m = 1</code>, it reads
+<code class="math display">
+\begin{aligned}
+i \frac{\partial \psi}{\partial t} &amp;= -\frac{1}{2} \frac{\partial^2 \psi}{\partial x^2} + V(x)\, \psi \\
+\psi(t, x + L) &amp;= \psi(t, x)
+\end{aligned}
+</code></p>
+      <p>
+        The question we will try to answer is: what is the ground state energy of this system, and how does it change when we perturb the potential?</p>
+      <p>
+        The ground state energy is the smallest energy among all possible states:</p>
+      <p>
+        <code class="math display">
+\begin{aligned}
+E_0 = \inf \Bigg\{ &amp; \int_0^L \tfrac{1}{2} |\psi'(x)|^2 + V(x)\, |\psi(x)|^2 \, dx \;\Bigg|\; \\
+&amp; \psi \in C^2(\mathbb{R}, \mathbb{C}),\ \psi(x + L) = \psi(x),\ \int_0^L |\psi(x)|^2 \, dx = 1 \Bigg\}.
+\end{aligned}
+</code></p>
+      <p>
+        In Lean, we define <code class="math inline">E_0</code> as the function <code>groundEnergy</code>:</p>
+      <pre>noncomputable
+def energy (V : ℝ → ℝ) (L : ℝ) (ψ : ℝ → ℂ) : ℝ :=
+  ∫ x in (0 : ℝ)..L, ‖deriv ψ x‖ ^ 2 / 2 + V x * ‖ψ x‖ ^ 2
+
+structure IsState (L : ℝ) (ψ : ℝ → ℂ) : Prop where
+  contDiff : ContDiff ℝ 2 ψ
+  periodic : Function.Periodic ψ L
+  normalized : ∫ x in (0 : ℝ)..L, ‖ψ x‖ ^ 2 = 1
+
+noncomputable
+def groundEnergy (V : ℝ → ℝ) (L : ℝ) : ℝ :=
+  ⨅ ψ : {ψ : ℝ → ℂ // IsState L ψ}, energy V L ψ
+</pre><p>
+        Here <code>⨅</code> is Mathlib's notation for the infimum, which is taken over all admissible states.</p>
+      <p>
+        Our goal now is to obtain a computable function that approximates <code>groundEnergy</code> in some well-defined sense. We will call this function <code>groundState</code>, because in addition to the energy it also computes an approximation of the ground state itself. Using NumLean's abstractions such as <code>RealModelOps</code>, which says that <code>R</code> has the operations of the real numbers and that <code>Rs</code> behaves like an array of values of type <code>R</code>, we can write down the declaration of <code>groundState</code> as:</p>
+      <pre>variable {R : Type} {Rs : Type} [RealModelOps R Rs]
+
+variable (R) in
+structure GroundState (n : ℕ) where
+  -- the discrete energy of `state`
+  energy : R
+  -- the wavefunction at the nodes `xᵢ = i L / n`, positive and normalized
+  state : R^[n]
+
+def groundState (V : R → R) (L : R) (n : ℕ) (iterations : ℕ := 100) :
+    GroundState R n := sorry
+</pre><p>
+        The body of <code>groundState</code> is a placeholder <code>sorry</code>, which will be filled in by the AI. The declaration already anticipates the approximations we will make in the implementation: we have to discretize space into <code>n</code> nodes, and we will compute the eigenvalue and the eigenstate with the power method, running <code>iterations</code> steps. Before writing down in what approximate sense <code>groundState</code> computes <code>groundEnergy</code>, let's have a closer look at the main idea behind NumLean, the typeclass <code>RealModelOps</code>.</p>
+      <p>
+        The typeclass <code>RealModelOps R Rs</code> allows us to write functions that are generic in the scalar type <code>R</code> and its storage type <code>Rs</code>. We can then instantiate a program with <code>R = ℝ</code> to prove its mathematical properties, or with <code>R = Float</code> to actually run it.</p>
+      <p>
+        Proving the mathematical properties for <code>R = ℝ</code> gives us the first level of assurance: if we interpret all floating-point operations of the program as real number operations, the program computes what we want. To further increase the trust in the generated program, we can connect its <code>R = ℝ</code> and <code>R = Float</code> instantiations using the instances <code>LawfulRoundingROps Float</code> and <code>LawfulRoundingTensorRingOps (Buffer Float) Float</code>, which relate the floating-point operations to the real number operations with appropriate bounds on the rounding error. For simplicity, we will focus only on proving correctness for <code>R = ℝ</code> in this example.</p>
+      <section>
+        <h2>
+          Approximation specification</h2>
+        <p>
+          What should the specification of <code>groundState</code> look like? The natural specification is that, for a given allowed error, we know which values of <code>n</code> and <code>iterations</code> to pick:</p>
+        <pre>def nOfError (ε : Float) : ℕ := sorry
+def iterOfError (ε : Float) : ℕ := sorry
+
+theorem groundState_approx (ε : Float) (V : Float → Float) (L : Float)
+    (n iter : ℕ) (hε : ε &gt; 0) (hL : L &gt; 0)
+    (hn : n ≥ nOfError ε) (hiter : iter ≥ iterOfError ε) :
+    |toReal (groundState V L n iter).energy -
+      groundEnergy (fun x =&gt; toReal (V (toFloat x))) (toReal L)|
+      ≤ toReal ε := sorry
+</pre><p>
+          In words, we want two functions <code>nOfError</code> and <code>iterOfError</code> that, for a given error <code>ε</code>, tell us how to pick the number of nodes <code>n</code> and the number of power method iterations <code>iter</code> so that the computed ground state energy is off by at most <code>ε</code>.</p>
+        <p>
+          As stated, this theorem is most likely either false or not very useful. The functions <code>nOfError</code> and <code>iterOfError</code> likely depend on the potential <code>V</code>. Of course, there are only finitely many functions <code>V : Float → Float</code>, so we could take the maximum of <code>nOfError</code> and <code>iterOfError</code> over all of them, but the resulting numbers would be so galactic that they would be absolutely impractical. Similarly, the potential <code>V</code> originates from some real-valued potential <code>V' : ℝ → ℝ</code>, on which we should likely impose some sensible conditions such as sufficient smoothness and periodicity. Another issue is: what if we choose <code>ε</code> close to the smallest positive floating-point number? This might force the implementation to employ some higher-precision arithmetic, which would tank the performance and overcomplicate the implementation.</p>
+        <p>
+          Even after ironing out all these issues, I think that providing an implementation satisfying such a specification, and proving that it does, would be unnecessarily difficult for most practical applications. A much better approach is to ask the AI to provide an implementation of <code>groundState</code> together with a proven theorem stating that it computes <code>groundEnergy</code> in some sensible approximate sense. Here is what the AI came up with:</p>
+        <pre>theorem groundState_energy_isBigO (V : ℝ → ℝ) (L : ℝ) (n k : ℕ → ℕ)
+    (hL : 0 &lt; L) (hV : ContDiff ℝ 2 V) (hVL : Function.Periodic V L)
+    (hgs : ∃ ψ, IsGroundState V L ψ) (hn : Tendsto n atTop atTop) :
+    ∃ q ∈ Set.Ico (0 : ℝ) 1,
+      (fun j =&gt; (groundState V L (n j) (k j)).energy - groundEnergy V L)
+        =O[atTop] fun j =&gt; (L / n j) ^ 2 + q ^ k j :=
+  Spec.Examples.Schrodinger.groundState_energy_isBigO V L n k hV hL hVL hgs hn
+</pre><p>
+          In words: for a positive period (<code>hL</code>) and a twice continuously differentiable (<code>hV</code>), periodic (<code>hVL</code>) potential <code>V</code>, assuming that a ground state exists (<code>hgs</code>) and that the number of nodes <code class="math inline">n_j</code> goes to infinity as <code class="math inline">j \to \infty</code> (<code>hn</code>), there exists <code class="math inline">q \in [0, 1)</code> such that the error <code class="math inline">\varepsilon_j</code> of the computed energy behaves as
+<code class="math display">\varepsilon_j = \mathcal{O}\left( \left(\frac{L}{n_j}\right)^2 + q^{k_j} \right) \qquad \text{as } j \to \infty.</code></p>
+        <p>
+          Let's dissect this statement. First of all, it is exactly the case where we prove properties of the program with all floating-point operations interpreted as real number operations, i.e. the <code>R = ℝ</code> case. Furthermore, it only gives us the asymptotic behavior of the program as we increase <code>n</code> and <code>k</code> (the iteration count).</p>
+        <p>
+          The assumptions <code>hL</code>, <code>hV</code>, <code>hVL</code> and <code>hn</code> are expected and natural. The assumption <code>hgs</code> about the existence of the ground state, however, is quite curious. Why do we need it? Well, we don't, but proving it is rather non-trivial and Mathlib is not yet well equipped to do it. It is also a standard textbook result that we can safely assume, and proving it just for this particular case would be a waste of resources.</p>
+        <p>
+          It is important to realize, however, that such assumptions will naturally arise in many real-world problems, and that it will be very hard or impractical to remove them. Consider a problem in fluid dynamics: the analogous assumption would be the existence and smoothness of solutions to the Navier–Stokes equations. Now we know that there are initial conditions that cause a blowup, but that does not mean that the solution does not exist for initial conditions of practical interest. Yet requiring a proof that the solution indeed exists could dwarf the effort of providing practically useful simulation code.</p>
+        <p>
+          Similarly, we can ask the AI how the ground state energy changes when we perturb the potential. For a potential <code>V lam</code> that depends on a parameter <code>lam</code>, the derivative of the ground state energy with respect to <code>lam</code> can be computed as the expectation of the perturbation <code>dV</code> under the computed ground state. This time the generated theorem states correctness only as a limit, without the rate of convergence we had before:</p>
+        <pre>theorem groundState_expect_tendsto (V dV : ℝ → ℝ → ℝ) (L lam : ℝ)
+    (n k : ℕ → ℕ) (hV : ContDiff ℝ 2 ↿V) (hL : 0 &lt; L)
+    (hVL : ∀ lam, Function.Periodic (V lam) L)
+    (hdV : ∀ lam x, HasDerivAt (fun lam =&gt; V lam x) (dV lam x) lam)
+    (hgs : ∃ ψ, IsGroundState (V lam) L ψ)
+    (hE : DifferentiableAt ℝ (fun lam =&gt; groundEnergy (V lam) L) lam)
+    (hn : Tendsto n atTop atTop) (hk : Tendsto k atTop atTop) :
+    Tendsto (fun j =&gt; (groundState (V lam) L (n j) (k j)).expect (dV lam) L)
+      atTop (𝓝 (deriv (fun lam =&gt; groundEnergy (V lam) L) lam)) :=
+  Spec.Examples.Schrodinger.groundState_expect_tendsto
+    V dV L lam n k hV hL hVL hdV hgs hE hn hk
+</pre><p>
+          Apart from the previous assumptions, we also need to assume that the parametrized potential is differentiable in the parameter, with derivative <code>dV</code> (<code>hdV</code>). The most interesting new assumption is that the ground state energy is differentiable (<code>hE</code>). This assumption can probably be replaced by the assumption that the ground state is unique, i.e. that the eigenspace corresponding to the ground state energy is one-dimensional.</p>
+        </section>
+      <section>
+        <h2>
+          Trying it out</h2>
+        <p>
+          Let's run the program on a potential for which we know the answer. For the cosine potential <code class="math inline">V(x) = \lambda \cos(2 \pi x)</code> on a ring of length <code class="math inline">L = 1</code>, the Schrödinger equation becomes the Mathieu equation, and the ground state energy is
+<code class="math display">E_0(\lambda) = \frac{\pi^2}{2}\, a_0\!\left(\frac{\lambda}{\pi^2}\right),</code>
+where <code class="math inline">a_0</code> is the Mathieu characteristic value, available in any library of special functions. For small <code class="math inline">\lambda</code>, second-order perturbation theory gives the closed forms
+<code class="math display">E_0(\lambda) \approx -\frac{\lambda^2}{4 \pi^2}, \qquad \frac{d E_0}{d \lambda} \approx -\frac{\lambda}{2 \pi^2}.</code>
+At <code class="math inline">\lambda = 1</code> the exact values are <code class="math inline">E_0 = -0.0253019\ldots</code> and <code class="math inline">dE_0/d\lambda = -0.0505472\ldots</code>, and the perturbative formulas give <code class="math inline">-0.02533</code> and <code class="math inline">-0.05066</code>.</p>
+        <p>
+          In Lean, the potential and its derivative with respect to <code class="math inline">\lambda</code> are</p>
+        <pre>def V (lam x : Float) : Float := lam * Float.cos (2 * 3.141592653589793 * x)
+def dV (_lam x : Float) : Float := Float.cos (2 * 3.141592653589793 * x)
+
+#eval (groundState (V 1) 1 64).energy            -- -0.025322
+#eval (groundState (V 1) 1 64).expect (dV 1) 1   -- -0.050588
+</pre><p>
+          and refining the grid gives (errors in absolute value, 100 iterations each):</p>
+        <pre>     n     energy      error    derivative     error
+    16   -0.025629   3.3e-4     -0.051200     6.5e-4
+    32   -0.025383   8.1e-5     -0.050709     1.6e-4
+    64   -0.025322   2.0e-5     -0.050588     4.0e-5
+   128   -0.025307   5.1e-6     -0.050557     1.0e-5
+   256   -0.025303   1.3e-6     -0.050550     2.5e-6
+  1000   -0.025302   8.3e-8     -0.050547     1.7e-7
+ exact   -0.0253019             -0.0505472
+</pre><p>
+          Every doubling of <code>n</code> divides the error by four, which is exactly the <code class="math inline">(L/n)^2</code> term of the theorem, and after 100 iterations the <code class="math inline">q^k</code> term is no longer visible. The derivative converges at the same rate, even though its theorem only promises convergence, without a rate.</p>
+        <p>
+          Notice what the theorems do not tell us: they say how the error behaves, not how large it is. The constant hidden in <code class="math inline">\mathcal{O}</code> is unknown, so to learn that 64 nodes give four correct digits we still had to compare against the exact value. The proofs guarantee that we compute the right quantity and that refining the grid converges to it; the size of the error at a given grid still comes from experiment.</p>
+        </section>
+      <section>
+        <h2>
+          Wrapping up</h2>
+        <p>
+          Let me summarize the workflow. We start by writing down the ideal specification of the program. Then we let the AI generate the implementation and state in what approximate sense it computes the specification. After that, we enter an AI–human loop in which we refine the approximate specification to our satisfaction, and finally we run the program and check it against what we know.</p>
+        <p>
+          What did we gain? A short and fast program, a single tridiagonal solve per iteration, together with proofs that it computes the ground state energy and its derivative, rather than something that merely agrees with a test. What we did not get is a guaranteed number of correct digits. Explicit, practically useful error bounds are much harder to obtain, and asking for them on a really hard problem is the point of the <a href="blog/003/">Sphere Drag Challenge</a>.</p>
+        <p>
+          If you would like to try this yourself, the example lives in SciLean: the program in <code>SciLeanExamples/Schrodinger.lean</code> and the theorems in <code>SciLeanExamples/SchrodingerSpec.lean</code>. Change the potential, or ask your AI for a different method together with a theorem about it, and see how far you get.
+</p>
+        </section>
+      <div class="giscus"></div>
+<script>
+(() => {
+  const s = document.createElement("script");
+  s.src = "https://giscus.app/client.js";
+  for (const [k, v] of Object.entries({"data-repo": "scilean/scilean.github.io", "data-repo-id": "R_kgDOVgJxnw", "data-category": "Announcements", "data-category-id": "DIC_kwDOVgJxn84DKN-d", "data-mapping": "pathname", "data-strict": "1", "data-reactions-enabled": "1", "data-emit-metadata": "0", "data-input-position": "top", "data-lang": "en", "data-loading": "lazy"})) s.setAttribute(k, v);
+  s.setAttribute("data-theme", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  s.crossOrigin = "anonymous";
+  s.async = true;
+  document.currentScript.after(s);
+})();
+</script>
+<!-- /post -->
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="about">
+      <a class="mark" href="">SciLean</a>
+      <p>Scientific computing in Lean 4. Questions and ideas are welcome on the
+        <a href="https://leanprover.zulipchat.com/">Lean Zulip</a>.</p>
+      <p>The libraries are released under the Apache License 2.0.</p>
+    </div>
+    <div>
+      <h4>Libraries</h4>
+      <ul>
+        <li><a href="https://github.com/scilean/NumLean">NumLean</a></li>
+        <li><a href="https://github.com/scilean/NumLeanAD">NumLeanAD</a></li>
+        <li><a href="https://github.com/scilean/NumLeanOpenCL">NumLeanOpenCL</a></li>
+        <li><a href="https://github.com/scilean/SciLean">SciLean</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="manual/">Manual</a></li>
+        <li><a href="reference/">Reference</a></li>
+        <li><a href="blog/">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul>
+        <li><a href="benchmarks/">Benchmarks</a></li>
+        <li><a href="nativefalse/">Native soundness</a></li>
+        <li><a href="https://github.com/scilean">GitHub</a></li>
+        <li><a href="https://leanprover.zulipchat.com/">Lean Zulip</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

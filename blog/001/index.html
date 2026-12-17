@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SciLean: scientific computing in Lean · SciLean</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}</script>
+<!-- verso-head -->
+<style>:root { --justify-important: left; }</style><base href="../.././"><style>:root {
+    /** Typography **/
+    /* The font family used for headers, ToC entries, etc */
+    --verso-structure-font-family: "Helvetica Neue", "Segoe UI", "Roboto", Arial, sans-serif;
+    /* The font family used for body text */
+    --verso-text-font-family: "Helvetica Neue", "Segoe UI", "Roboto", Arial, sans-serif;
+    /* The font family used for code */
+    --verso-code-font-family: monospace;
+
+    /** Text colors **/
+    --verso-text-color: black;
+    --verso-code-color: black;
+    --verso-structure-color: black;
+
+    /** Selected items (e.g. search results) */
+    --verso-selected-color: #def;
+
+    /** Tooltips **/
+    /*
+    These colors are used for the tooltips that display documentation and messages for code,
+    and for the equivalent popups that are shown when scripts are unavailable. The
+    severity-specific tooltip colors below default to the foreground and background given
+    here. The separator color draws the rule between sections of a tooltip's content.
+    */
+    --verso-tooltip-color: black;
+    --verso-tooltip-bg-color: #e5e5e5;
+    --verso-tooltip-border-color: black;
+    --verso-tooltip-separator-color: #ccc;
+
+    /** Message colors **/
+    /*
+    These colors are used to render Lean's feedback. Each severity (info, warning, error)
+    has four sets of related styles:
+
+    - The affected code itself: foreground and background, both at rest and while hovered,
+      plus the indicator color, which draws the wavy underline marking that a message is
+      present.
+    - The text of the message, via the message color.
+    - The tooltip that displays the message: foreground, background, and border. The border
+      color also draws the accent bar next to a message when it is shown without scripts,
+      and the background also colors the tooltip's arrow.
+    - The marker bar in the margin of output blocks, via the output color.
+    */
+    --verso-code-info-color: currentcolor;
+    --verso-code-info-bg-color: transparent;
+    --verso-code-info-hover-color: currentcolor;
+    --verso-code-info-hover-bg-color: #4777ff;
+    --verso-info-indicator-color: #4777ff;
+    --verso-message-info-color: black;
+    --verso-tooltip-info-color: var(--verso-tooltip-color);
+    --verso-tooltip-info-bg-color: var(--verso-tooltip-bg-color);
+    --verso-tooltip-info-border-color: #4777ff;
+    --verso-output-info-color: var(--verso-info-indicator-color);
+
+    --verso-code-warning-color: currentcolor;
+    --verso-code-warning-bg-color: transparent;
+    --verso-code-warning-hover-color: currentcolor;
+    --verso-code-warning-hover-bg-color: #ffd580;
+    --verso-warning-indicator-color: #e7a71d; /* 2.11 contrast ratio for white, 9.94 for black */
+    --verso-message-warning-color: black;
+    --verso-tooltip-warning-color: var(--verso-tooltip-color);
+    --verso-tooltip-warning-bg-color: var(--verso-tooltip-bg-color);
+    --verso-tooltip-warning-border-color: #ffd580;
+    --verso-output-warning-color: var(--verso-warning-indicator-color);
+
+    --verso-code-error-color: currentcolor;
+    --verso-code-error-bg-color: transparent;
+    --verso-code-error-hover-color: currentcolor;
+    --verso-code-error-hover-bg-color: #ffb3b3;
+    --verso-error-indicator-color: #ff0000;
+    --verso-message-error-color: #cc0000;
+    --verso-tooltip-error-color: var(--verso-tooltip-color);
+    --verso-tooltip-error-bg-color: var(--verso-tooltip-bg-color);
+    --verso-tooltip-error-border-color: #ffb3b3;
+    --verso-output-error-color: var(--verso-error-indicator-color);
+
+    /** Proof states **/
+    /*
+    These colors are used for the proof state displays that can be expanded inside of proofs
+    and shown in tooltips. The toggle colors are used for the control that expands and
+    collapses a proof state.
+    */
+    --verso-tactic-state-color: black;
+    --verso-tactic-state-bg-color: white;
+    --verso-tactic-state-border-color: #888888;
+    --verso-tactic-toggle-color: #bbbbbb;
+    --verso-tactic-toggle-checked-color: #999999;
+
+    /** Code Highlighting **/
+    /*
+    These variables control the rendering of Lean code emitted by Verso. Each category that can be
+    highlighted supports the customization of color, weight, style, and family.
+    */
+    /* Constants (e.g. `List` or `id` or `none`) */
+    --verso-code-const-color: var(--verso-code-color);
+    --verso-code-const-weight: normal;
+    --verso-code-const-style: normal;
+    --verso-code-const-font-family: var(--verso-code-font-family);
+
+    /* Keywords/atoms (e.g. `for` or `def` or `induction`) */
+    --verso-code-keyword-color: var(--verso-code-color);
+    --verso-code-keyword-weight: bold;
+    --verso-code-keyword-style: normal;
+    --verso-code-keyword-font-family: var(--verso-code-font-family);
+
+    /* Local bindings (e.g. `x` in `let x := 5`) */
+    --verso-code-var-color: var(--verso-code-color);
+    --verso-code-var-weight: normal;
+    --verso-code-var-style: italic;
+    --verso-code-var-font-family: var(--verso-code-font-family);
+
+    /* The background of interactive code while hovered (hoverable tokens, occurrences of a
+       hovered binding, and the tactics that expand to a proof state) */
+    --verso-code-hover-bg-color: #eeeeee;
+}
+</style><script>
+      
+document.addEventListener("DOMContentLoaded", () => {
+    for (const m of document.querySelectorAll(".math.inline")) {
+        katex.render(m.textContent, m, {throwOnError: false, displayMode: false});
+    }
+    for (const m of document.querySelectorAll(".math.display")) {
+        katex.render(m.textContent, m, {throwOnError: false, displayMode: true});
+    }
+});
+</script>
+    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js" integrity="sha384-zbcZAIxlvJtNE3Dp5nxLXdXtXyxwOdnILY1TDPVmKFhl4r4nSUG1r8bcFXGVa4Te" crossorigin="anonymous"></script>
+<!-- /verso-head -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="" aria-label="SciLean home">
+      <img class="theme-light" src="assets/brand/mark-light.svg" alt="">
+      <img class="theme-dark" src="assets/brand/mark-dark.svg" alt="">
+      SciLean
+    </a>
+    <nav>
+      <a href="#libraries">Libraries</a>
+      <a href="manual/">Manual</a>
+      <a href="reference/">Reference</a>
+      <a href="blog/">Blog</a>
+      <a href="benchmarks/">Benchmarks</a>
+    </nav>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark">
+      <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="icon-button" href="https://github.com/scilean" aria-label="SciLean on GitHub">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="post">
+<!-- post -->
+<h1>
+        SciLean: scientific computing in Lean</h1>
+      <div class="metadata">
+        <div class="authors">
+          <span class="author">Tomáš Skřivan</span></div>
+        <div class="date">
+          2026-12-17</div>
+        </div>
+      <p>
+        Today I would like to announce NumLean and SciLean, Lean libraries for scientific computing. With them you can write scientific programs that run fast, and prove their properties.</p>
+      <p>
+        These libraries should let scientists focus on the science: on coming up with mathematical models of the real world and on choosing the right physically motivated approximations. The problem with existing libraries is that new scientific questions often do not fit them well. A new solver then has to be written, which is costly and slow. As a consequence, we do not explore all the possible models, approaches and ideas. Some do not look promising enough to be worth the effort, and others are too complicated to implement.</p>
+      <p>
+        We are entering an era in which a large portion of code is generated by AI. This seemingly solves the problem, but how can we make sure that the generated code really does what we want? This is where formal verification comes in, and this is the gap NumLean and SciLean aim to fill. Scientific computing, however, is quite different from traditional software, and I believe it requires us to rethink how we apply formal verification to it.</p>
+      <p>
+        Traditionally, formal verification was very expensive and time-consuming, so it was reserved for critical software, where bugs have severe consequences. Most scientific code is nothing like that. Often it is throwaway code that models a particular experiment or analyzes some data. What matters most is how fast we can write it and how fast it runs. The needs of this domain are so specific that the scientific computing community even created its own language, Julia, which is easy to write and fast to execute. But AI is now making large-scale verification possible, and verification can help us write code faster and make it run faster. So I believe we can now do much better, and much more!</p>
+      <p>
+        The curious thing about scientific computing is that the specification is often quite simple, such as "solve this differential equation" or "compute that integral". The unfortunate part is that programs can compute the answer only approximately, and we have to think hard about how to formulate such approximations correctly.</p>
+      <p>
+        I believe that using AI and Lean for scientific computing opens the door to exciting new research directions, in which we humans focus on mathematically formulating the real-world problems we care about and on stating in what approximate sense we want them solved. After that, we let the computer produce the code, carefully tuned to our hardware and with a formal guarantee that it computes what we asked for.</p>
+      <p>
+        You can see what such a workflow could look like on an example in <a href="blog/002/">a separate post</a>.</p>
+      <section>
+        <h2>
+          Overview of NumLean and SciLean</h2>
+        <p>
+          Let me give a brief overview of the libraries I'm making public today:</p>
+        <ul>
+          <li>
+            <p>
+              <a href="https://github.com/scilean/NumLean">NumLean</a> is the core library that everything else is built on. It provides multidimensional arrays, such as <code>Float^[m, n]</code> for an <code>m×n</code> matrix of floating-point numbers, together with worst-case rounding bounds for most of the core operations. Tight loops are written in a kernel language with well-defined semantics, which compiles to C or OpenCL; see <a href="benchmarks/blas/">how it compares to OpenBLAS and cuBLAS</a>.</p>
+            </li>
+          <li>
+            <p>
+              <a href="https://github.com/scilean/SciLean">SciLean</a> is a library of basic numerical algorithms: finite differences, interpolation, linear algebra, ODE solvers, optimization, quadrature and root finding.</p>
+            </li>
+          <li>
+            <p>
+              <a href="https://github.com/scilean/NumLeanAD">NumLeanAD</a> is an automatic differentiation engine with forward and reverse mode, verified all the way down to the epsilon-delta definition of the derivative. It operates directly on Lean expressions, and a new differentiation rule is just a proven theorem marked with an attribute, so you can easily extend the engine with your own rules.</p>
+            </li>
+          <li>
+            <p>
+              <a href="https://github.com/scilean/NumLeanOpenCL">NumLeanOpenCL</a> is an OpenCL backend for NumLean. It provides the type <code>CL Float</code> of floating-point numbers on the GPU, so that <code>Tensor (CL Float) I</code> is a tensor stored on the GPU.</p>
+            </li>
+          </ul>
+        </section>
+      <section>
+        <h2>
+          Moving onwards</h2>
+        <p>
+          Before laying out my plans for these libraries, I would like to take you back in time to the moment when I came up with the initial idea.</p>
+        <p>
+          Back in 2019, I saw Kevin Buzzard's talk <a href="https://www.youtube.com/watch?v=Dp-mQ3HxgDE&amp;t=1289s">The Future of Mathematics?</a>, where I learned about this strange new programming language called Lean and about the effort to formalize all of mathematics. At the same time, I was getting frustrated by the fact that the physics simulation code I was writing as part of my PhD was full of mathematics, but by the time all the ideas were turned into C++, most of the mathematics was mangled beyond recognition. Kevin's talk got me thinking: once we have all of mathematics formalized, what can we do with it? Can we use it to help us write better physics simulation software? I got possessed by this question and started working on SciLean. Fast forward to mid 2025, and I had completely burned myself out. I had made some interesting progress, but the whole project was just too large. I would have needed a decade and a whole team to bring the ideas to their full potential. A year and a half later, we are at the point where all of mathematics is effectively formalized, or at most one button press and a few dollars away. Now I can point an AI at the half-broken prototypes I have collected over the years, suggest five different approaches that I never had the time to try out, press a button, and in the morning I have a working version ready for testing.</p>
+        <p>
+          I believe that I have finally created libraries that faithfully capture my vision of using Lean for scientific computing. For years, I was met with confusion and misunderstanding, such as "Why are you using Lean if you do not prove everything?" and "Lean is not a real programming language, it will be too slow!". I think both of these main objections can now be dispelled: all theorems are proven, and by using NumLean's kernel DSL for tight loops you can rival well-established libraries in terms of performance.</p>
+        <p>
+          So what comes next? If these libraries are to become successful, a wider community has to be built around them. In the long run, I imagine the two libraries being developed in different ways. NumLean will probably be maintained by a small core team that understands how each design choice affects the whole ecosystem. SciLean, on the other hand, should be community-driven, much like Mathlib or Tau Ceti. I'm curious what other people will build with these libraries, so I encourage you to try them out, build something interesting with them, share your results, report any issues you run into, and come to the Lean Zulip to discuss your experience. Let's learn this strange new way of writing scientific computing code together.</p>
+        <p>
+          Advances in mathematics are often motivated by big open problems, so I would like to propose one to guide the development of verified numerical software: the <a href="blog/003/">Sphere Drag Challenge</a>. It simply asks for a program that computes the drag on a sphere for an arbitrary Reynolds number, with a formal guarantee of correctness. I believe that current techniques can resolve the challenge up to a Reynolds number of about 200, which makes it a great motivation for developing formally verified finite element code. For high Reynolds numbers, to my understanding, we do not have a concrete plan for tackling the problem. I think that, to a certain extent, it will require resolving "the turbulence problem" of accurately predicting highly turbulent flows.</p>
+        <p>
+          Lastly, I would like to thank the whole Lean prover community for the encouragement and support over the years while I was working on SciLean! So please try out NumLean and SciLean and build something great with it!
+</p>
+        </section>
+      <div class="giscus"></div>
+<script>
+(() => {
+  const s = document.createElement("script");
+  s.src = "https://giscus.app/client.js";
+  for (const [k, v] of Object.entries({"data-repo": "scilean/scilean.github.io", "data-repo-id": "R_kgDOVgJxnw", "data-category": "Announcements", "data-category-id": "DIC_kwDOVgJxn84DKN-d", "data-mapping": "pathname", "data-strict": "1", "data-reactions-enabled": "1", "data-emit-metadata": "0", "data-input-position": "top", "data-lang": "en", "data-loading": "lazy"})) s.setAttribute(k, v);
+  s.setAttribute("data-theme", document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  s.crossOrigin = "anonymous";
+  s.async = true;
+  document.currentScript.after(s);
+})();
+</script>
+<!-- /post -->
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="about">
+      <a class="mark" href="">SciLean</a>
+      <p>Scientific computing in Lean 4. Questions and ideas are welcome on the
+        <a href="https://leanprover.zulipchat.com/">Lean Zulip</a>.</p>
+      <p>The libraries are released under the Apache License 2.0.</p>
+    </div>
+    <div>
+      <h4>Libraries</h4>
+      <ul>
+        <li><a href="https://github.com/scilean/NumLean">NumLean</a></li>
+        <li><a href="https://github.com/scilean/NumLeanAD">NumLeanAD</a></li>
+        <li><a href="https://github.com/scilean/NumLeanOpenCL">NumLeanOpenCL</a></li>
+        <li><a href="https://github.com/scilean/SciLean">SciLean</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="manual/">Manual</a></li>
+        <li><a href="reference/">Reference</a></li>
+        <li><a href="blog/">Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul>
+        <li><a href="benchmarks/">Benchmarks</a></li>
+        <li><a href="nativefalse/">Native soundness</a></li>
+        <li><a href="https://github.com/scilean">GitHub</a></li>
+        <li><a href="https://leanprover.zulipchat.com/">Lean Zulip</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href=".././style.css"/><link rel="icon" href=".././favicon.svg"/><link rel="mask-icon" href=".././favicon.svg" color="#000000"/><link rel="prefetch" href=".././/declarations/declaration-data.bmp" as="image"/><title>SciLean.ODE</title><script defer="true" src=".././mathjax-config.js"></script><script defer="true" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="true" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><script>const SITE_ROOT=".././";</script><script>const MODULE_NAME="SciLean.ODE";</script><script type="module" src=".././jump-src.js"></script><script type="module" src=".././search.js"></script><script type="module" src=".././expand-nav.js"></script><script type="module" src=".././how-about.js"></script><script type="module" src=".././instances.js"></script><script type="module" src=".././importedBy.js"></script><!-- site-head -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="../../assets/theme.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="stylesheet" href="../../assets/reference.css">
+<script src="../../assets/site.js" defer></script>
+<!-- /site-head --></head><body><input id="nav_toggle" type="checkbox"/><header class="top">
+  <div class="wrap"><label class="burger" for="nav_toggle" aria-label="Navigation"></label><form id="search_form"><input type="text" name="q" placeholder="Search" aria-label="Search the reference" autocomplete="off"/>&#32;<button id="search_button" onclick="javascript: form.action='.././search.html';">Search</button></form>
+    <a class="mark" href="../../" aria-label="SciLean home">
+      <img class="theme-light" src="../../assets/brand/mark-light.svg" alt="">
+      <img class="theme-dark" src="../../assets/brand/mark-dark.svg" alt="">
+      SciLean
+    </a>
+    <nav>
+      <a href="../../#libraries">Libraries</a>
+      <a href="../../manual/">Manual</a>
+      <a href="../../reference/" aria-current="page">Reference</a>
+      <a href="../../blog/">Blog</a>
+      <a href="../../benchmarks/">Benchmarks</a>
+    </nav>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark">
+      <svg class="theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="icon-button" href="https://github.com/scilean" aria-label="SciLean on GitHub">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</header><nav class="internal_nav"><p><a href="#top">return to top</a></p><p class="gh_nav_link"><a href="https://github.com/scilean/SciLean/blob/1bc5279d4bf2117eed4cd7ff013d1577cdc077f5/SciLean/ODE.lean">source</a></p><div class="imports"><details><summary>Imports</summary><ul><li><a href=".././SciLean/Basic.html">SciLean.Basic</a></li><li><a href=".././SciLean/ODE/Basic.html">SciLean.ODE.Basic</a></li><li><a href=".././SciLean/ODE/ErrorNorm.html">SciLean.ODE.ErrorNorm</a></li><li><a href=".././SciLean/ODE/Spec.html">SciLean.ODE.Spec</a></li><li><a href=".././SciLean/ODE/Types.html">SciLean.ODE.Types</a></li></ul></details><details><summary>Imported by</summary><ul id="imported-by-SciLean.ODE" class="imported-by-list"></ul></details></div></nav><main><p class="module-name break_within"><span class="name">SciLean</span>.<span class="name">ODE</span></p><div class="ai-warning" role="note"><strong>Written largely by AI, with little human review.</strong></div><div class="mod_doc"><h1 id="ODE" class="markdown-heading">ODE <a class="hover-link" href="#ODE">#</a></h1><p>Solves initial value problems: finds the solution of $x'(t) = f(t, x(t))$, $x(t_0) = x_0$ from <code>t0</code>
+to <code>t1</code>. With <code>t1 &lt; t0</code> it integrates backwards. Choose a function by what you need:</p><table><thead><tr><th>You need</th><th>Use</th></tr></thead><tbody><tr><td>Error-controlled solution, with all accepted points (start here)</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solve">SciLean.ODE.solve</a></code></td></tr><tr><td>Equal steps, without error control</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveFixed">SciLean.ODE.solveFixed</a></code></td></tr><tr><td>To stop when a condition is met</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveUntil">SciLean.ODE.solveUntil</a></code></td></tr><tr><td>The solution between the accepted points</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.Result.eval">SciLean.ODE.Result.eval</a></code></td></tr><tr><td>Only the final state, in constant memory</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveFinal">SciLean.ODE.solveFinal</a></code>, <code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveFixedFinal">SciLean.ODE.solveFixedFinal</a></code>, <code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveUntilFinal">SciLean.ODE.solveUntilFinal</a></code></td></tr><tr><td>The same, without allocating in each step</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveFinalInPlace">SciLean.ODE.solveFinalInPlace</a></code>, <code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveFixedFinalInPlace">SciLean.ODE.solveFixedFinalInPlace</a></code>, <code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.solveUntilFinalInPlace">SciLean.ODE.solveUntilFinalInPlace</a></code></td></tr><tr><td>One step, its error estimate, the acceptance test</td><td><code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.step">SciLean.ODE.step</a></code>, <code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.stepError">SciLean.ODE.stepError</a></code>, <code><a href=".././SciLean/ODE/Basic.html#SciLean.ODE.errorNorm">SciLean.ODE.errorNorm</a></code></td></tr></tbody></table><p>The state can be <code>R^[I]</code>, a product, <code>R^[I, J]</code>, or <code>Complex64^[I]</code> over <code><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Float#doc">Float</a></code>: any <code>X</code> with
+<code>[AddGroupOps X] [SMul R X] [Axpy R X]</code>. The final-state and in-place solvers also need
+<code>[CopyInto X]</code>, and the fixed-step solvers <code>[RNorm X R]</code>.
+<code>Complex64^[I]</code> has no default error norm, so pass
+<code>errNorm := ErrorNorm.normwise</code>; see <code><a href=".././SciLean/ODE/ErrorNorm.html#SciLean.ODE.ErrorNorm">SciLean.ODE.ErrorNorm</a></code>.</p><p>Every solver returns a <code><a href=".././SciLean/ODE/Types.html#SciLean.ODE.Result">SciLean.ODE.Result</a></code> or <code><a href=".././SciLean/ODE/Types.html#SciLean.ODE.FinalResult">SciLean.ODE.FinalResult</a></code>. Check its <code>status</code>
+(<code><a href=".././SciLean/ODE/Types.html#SciLean.ODE.Status">SciLean.ODE.Status</a></code>) before using the state. The method and the tolerances are chosen with
+<code><a href=".././SciLean/ODE/Types.html#SciLean.ODE.Method">SciLean.ODE.Method</a></code> and <code><a href=".././SciLean/ODE/Types.html#SciLean.ODE.Config">SciLean.ODE.Config</a></code>.</p><pre><code class="language-lean">-- The <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=harmonic#doc">harmonic</a> oscillator x₀' = x₁, x₁' = -x₀ from 0 to π.
+let r := ODE.solve
+  (fun (_ : Float) (x : Float^[2]) =&gt; ⊞[x[1], -x[0]])
+  0 3.141592653589793 ⊞[1.0, 0.0]
+  .dopri5 { rtol := 1e-8, atol := 1e-10 }
+-- r.status is .success and r.x is close to (-1, 0).
+-- r.eval 1.5 is the state at t = 1.5.
+</code></pre><p>The methods here are explicit, so on a stiff problem they stay stable only with very small steps.
+Implicit methods for stiff problems and differential-algebraic equations are not covered.</p><p>For what each function guarantees, see <code><a href=".././SciLean/ODE/Spec.html">SciLean.ODE.Spec</a></code>.</p></div></main><nav class="nav"><iframe src=".././navbar.html" class="navframe" frameBorder="0"></iframe></nav></body></html>

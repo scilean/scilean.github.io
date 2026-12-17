@@ -1,0 +1,1 @@
+window.docContents[173].resolve({"/Part-I___-Arrays-_LPAR_NumLean_RPAR_/Tensors/#tensors-building":{"contents":"\n\n\n\n\n\n\n\n","context":"SciLean Manual\u0009Part I: Arrays (NumLean)\u0009Tensors","header":"3.1.2. Building Tensors","id":"/Part-I___-Arrays-_LPAR_NumLean_RPAR_/Tensors/#tensors-building"}});
