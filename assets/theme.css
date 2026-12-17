@@ -34,7 +34,15 @@
 .icon-button:hover{color:var(--fg);border-color:var(--line)}
 .icon-button svg{width:19px;height:19px}
 .theme-dark{display:none} [data-theme=dark] .theme-dark{display:block} [data-theme=dark] .theme-light{display:none}
-@media (max-width:52rem){.top nav{display:none}}
+/* On a narrow screen the links of the header fold into a menu: site.js adds the button after the <nav>, and
+   the open menu is a panel under the header. docs.css folds them at its own, wider breakpoint. */
+.top{position:relative}
+.menu-button{display:none}
+header.top.nav-open nav{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;right:0;left:auto;z-index:100;
+  min-width:12rem;margin:0 .75rem 0 0;padding:.4rem 0;background:var(--surface);border:1px solid var(--line);border-top:0;
+  border-radius:0 0 .5rem .5rem;box-shadow:var(--shadow)}
+header.top.nav-open nav a{padding:.65rem 1.2rem;font-size:1.02rem}
+@media (max-width:52rem){.top nav{display:none} .top .menu-button{display:inline-flex}}
 
 /* Code rendered by Verso (assets/hero, made by scripts/examples.sh): its hovers, proof states and
    #eval output, in the colours of the site. The variables are set on the root because the

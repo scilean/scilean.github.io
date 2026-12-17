@@ -70,6 +70,8 @@ main .section-toc li{font-weight:600}
 #search-wrapper .more-results{color:var(--muted)}
 .search-page-input{border-color:var(--line);border-radius:.4rem}
 @media screen and (700px < width){:root{--search-bar-width:18rem}}
+/* a phone: the logo without its name, so the box, the menu and the theme switch fit beside it */
+@media (max-width:700px){header.top .wrap > .mark{font-size:0;gap:0;margin-right:0} #search-wrapper{flex:1 1 0;min-width:0} #search-wrapper .combobox,#search-wrapper .cb_edit{min-width:0;width:auto}}
 
 @media screen and (max-width:700px){
   #toggle-toc-click{left:.5rem}

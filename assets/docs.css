@@ -15,8 +15,8 @@ header.top nav a:hover,header.top nav a[aria-current]{color:var(--fg);text-decor
 header.top .icon-button{flex:none;color:var(--muted);text-decoration:none}
 header.top .icon-button:hover{color:var(--fg)}
 header.top .icon-button + .icon-button{margin-left:-1.1rem}
-@media (max-width:62rem){header.top nav{display:none}}
-@media (max-width:43.75rem){header.top{padding:0 1rem;gap:.8rem} header.top .icon-button + .icon-button{display:none}}
+@media (max-width:62rem){header.top nav{display:none} header.top .menu-button{display:inline-flex}}
+@media (max-width:43.75rem){header.top{padding:0 1rem;gap:.8rem} header.top a.icon-button[href^="https://github.com"]{display:none}}
 
 main .ai-warning{border:0;border-left:3px solid var(--warm);border-radius:0 6px 6px 0;background:var(--band);color:var(--fg);
   padding:.7rem 1.1rem;margin:0 0 1.5rem;font-size:.95rem}

@@ -54,3 +54,19 @@ document.querySelectorAll("[role=tablist]").forEach((list) => {
     });
   });
 });
+
+// The menu of the header on a narrow screen (theme.css): a button after the links, which shows them as a panel.
+document.querySelectorAll("header.top nav").forEach((nav) => {
+  const header = nav.closest("header");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "icon-button menu-button";
+  button.setAttribute("aria-label", "Menu");
+  button.setAttribute("aria-expanded", "false");
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  nav.after(button);
+  const open = (on) => { header.classList.toggle("nav-open", on); button.setAttribute("aria-expanded", on); };
+  button.addEventListener("click", (e) => { e.stopPropagation(); open(!header.classList.contains("nav-open")); });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) open(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
+});
